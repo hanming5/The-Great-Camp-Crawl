@@ -508,11 +508,9 @@ function CampCatalogInner() {
     ? Object.entries(stats.by_country).sort((a, b) => (COUNTRY_LABELS[a[0]] ?? a[0]).localeCompare(COUNTRY_LABELS[b[0]] ?? b[0]))
     : [];
 
-  const regionSource = stats
-    ? country
-      ? stats.regions_by_country[country] ?? {}
-      : stats.by_region
-    : {};
+  const countryRegions = stats?.regions_by_country;
+  const usingGlobalRegions = Boolean(country && stats && !countryRegions);
+  const regionSource = (country && countryRegions ? countryRegions[country] : stats?.by_region) ?? {};
 
   const regionEntries = Object.entries(regionSource).sort((a, b) => a[0].localeCompare(b[0]));
 
@@ -753,12 +751,16 @@ function CampCatalogInner() {
                 className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
               >
                 <option value="">{country ? "All regions in country" : "All regions"}</option>
+                {region && !(region in regionSource) && <option value={region}>{region}</option>}
                 {regionEntries.map(([value, count]) => (
                   <option key={value} value={value}>
-                    {value} ({count})
+                    {usingGlobalRegions ? value : `${value} (${count})`}
                   </option>
                 ))}
               </select>
+              {usingGlobalRegions && (
+                <span className="block text-xs text-slate-500">Region choices include all countries.</span>
+              )}
             </label>
 
             <label className="space-y-2">

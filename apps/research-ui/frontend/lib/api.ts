@@ -209,7 +209,7 @@ export interface CampStats {
   total: number;
   by_country: Record<string, number>;
   by_region: Record<string, number>;
-  regions_by_country: Record<string, Record<string, number>>;
+  regions_by_country?: Record<string, Record<string, number>>;
   by_program_family: Record<string, number>;
 }
 
