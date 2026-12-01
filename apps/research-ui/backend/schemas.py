@@ -267,6 +267,9 @@ class CampStatsOut(BaseModel):
     by_region: dict[str, int]
     regions_by_country: dict[str, dict[str, int]]
     by_program_family: dict[str, int]
+    program_family_counts: Optional[dict[str, int]] = None
+    program_family_aliases: Optional[dict[str, str]] = None
+    supports_price_currency: bool = False
 
 
 class CampModerationUpdate(BaseModel):

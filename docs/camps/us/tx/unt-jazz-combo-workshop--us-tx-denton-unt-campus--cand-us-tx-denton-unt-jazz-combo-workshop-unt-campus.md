@@ -22,22 +22,22 @@ camp_types:
 - overnight
 priority_flags:
   college_precollege: true
-  one_week_plus: true
+  one_week_plus: false
 languages_found:
 - English
 source_language_primary: English
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 6
+  max_days: 6
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 1200
+  amount_max: 1200
+  boarding_included: true
 ages:
-  min: null
+  min: 14
   max: null
 grades:
   min: null
@@ -47,27 +47,27 @@ operator:
   type: university
 website:
   canonical_url: https://music.unt.edu/camps/jazz-combo-workshop.html
-  admissions_url: null
+  admissions_url: https://app.getacceptd.com/untmusicworkshops
   session_dates_url: https://music.unt.edu/camps/jazz-combo-workshop.html
-  pricing_url: null
+  pricing_url: https://music.unt.edu/camps/jazz-combo-workshop.html
 contact:
-  email: null
-  phone: null
+  email: music.camps@unt.edu
+  phone: (940) 369-6541
 location:
-  address: null
-  postal_code: null
+  address: 1155 Union Circle
+  postal_code: 76203-5017
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
   overnight_source_url: https://music.unt.edu/camps/jazz-combo-workshop.html
-  recent_activity_source_url: null
-  duration_source_url: null
-  pricing_source_url: null
+  recent_activity_source_url: https://music.unt.edu/camps/jazz-combo-workshop.html
+  duration_source_url: https://music.unt.edu/camps/jazz-combo-workshop.html
+  pricing_source_url: https://music.unt.edu/camps/jazz-combo-workshop.html
 tags:
 - us
 - tx
@@ -81,54 +81,18 @@ tags:
 draft_status: draft
 ---
 
-# UNT Jazz Combo Workshop at UNT Campus
+# UNT Jazz Combo Workshop
 
-## Quick Take
-UNT Jazz Combo Workshop is a draft venue dossier for a Arts, Music, Jazz program in Denton, TX.
+Musicians ages 14 and up rehearse in small jazz ensembles at the University of North Texas in Denton. The workshop includes improvisation, theory, evening concerts and a public performance.
 
-## Verified Facts
-- Operator: University of North Texas
-- Venue: UNT Campus
-- Location: Denton, TX
-- Canonical URL: https://music.unt.edu/camps/jazz-combo-workshop.html
-- Program family: Arts, Music, Jazz, Pre-college, arts, music
+## 2026 residential session
 
-## Overnight Evidence
-Overnight camper option includes Housing and three meals.
+July 12 to 17, six days. The $1,200 overnight rate covered registration, tuition, residence-hall housing, meals, parking, a theory book and a T-shirt. The commuter rate was $925. An extra travel night before or after the workshop cost $100 per night.
 
-## Recent Activity Evidence
-July 12-17, 2026.
+## Enrollment
 
-## Program Overview
-UNT Jazz Combo Workshop is a draft venue dossier for a Arts, Music, Jazz program in Denton, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: unknown.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: UNT Campus.
-
-City/region anchor: Denton, TX.
-
-## Contact and Enrollment
-Official site: https://music.unt.edu/camps/jazz-combo-workshop.html
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- The exact session duration still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+Applicants had to be at least 14 on the first day. The 2026 registration deadline was June 22. Contact music.camps@unt.edu or (940) 369-6541 for the next session.
 
 ## Sources
-- https://music.unt.edu/camps/jazz-combo-workshop.html
+
+- [UNT dates, eligibility, costs and registration](https://music.unt.edu/camps/jazz-combo-workshop.html)

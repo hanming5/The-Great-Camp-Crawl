@@ -23,32 +23,32 @@ priority_flags:
 languages_found:
 - English
 source_language_primary: English
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 12
+  max_days: 12
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 0
+  amount_max: 0
+  boarding_included: true
 ages:
   min: null
   max: null
 grades:
-  min: null
-  max: null
+  min: 12
+  max: 12
 operator:
   name: Baylor University
   type: university
 website:
-  canonical_url: https://news.web.baylor.edu/news/story/2026/january/baylor-receives-teagle-foundation-grant-expand-examined-life-secondary-school
-  admissions_url: null
-  session_dates_url: https://news.web.baylor.edu/news/story/2026/january/baylor-receives-teagle-foundation-grant-expand-examined-life-secondary-school
-  pricing_url: null
+  canonical_url: https://examinedlifescholars.web.baylor.edu/
+  admissions_url: https://examinedlifescholars.web.baylor.edu/about-program/how-apply
+  session_dates_url: https://examinedlifescholars.web.baylor.edu/
+  pricing_url: https://examinedlifescholars.web.baylor.edu/about-program/faqs
 contact:
-  email: null
+  email: Kristy_Brischke@baylor.edu
   phone: null
 location:
   address: null
@@ -57,14 +57,14 @@ location:
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://news.web.baylor.edu/news/story/2026/january/baylor-receives-teagle-foundation-grant-expand-examined-life-secondary-school
-  recent_activity_source_url: null
-  duration_source_url: null
-  pricing_source_url: null
+  overnight_source_url: https://honors.baylor.edu/news/story/2026/examined-life-scholars-first-residential-summer-program-deepens-learning-and
+  recent_activity_source_url: https://honors.baylor.edu/news/story/2026/examined-life-scholars-first-residential-summer-program-deepens-learning-and
+  duration_source_url: https://examinedlifescholars.web.baylor.edu/
+  pricing_source_url: https://examinedlifescholars.web.baylor.edu/about-program/faqs
 tags:
 - us
 - tx
@@ -76,54 +76,22 @@ tags:
 draft_status: draft
 ---
 
-# Baylor Examined Life Scholars at Baylor Campus
+# Baylor Examined Life Scholars
 
-## Quick Take
-Baylor Examined Life Scholars is a draft venue dossier for a Academic, Pre-college, academic program in Waco, TX.
+Waco-area students entering their senior year study the liberal arts in small seminars at Baylor University. Honors College mentors join them in residence and continue meeting with them during the school year.
 
-## Verified Facts
-- Operator: Baylor University
-- Venue: Baylor Campus
-- Location: Waco, TX
-- Canonical URL: https://news.web.baylor.edu/news/story/2026/january/baylor-receives-teagle-foundation-grant-expand-examined-life-secondary-school
-- Program family: Academic, Pre-college, academic
+## 2026 session
 
-## Overnight Evidence
-expansion into a residential program.
+Baylor listed June 7 to 18, a 12-calendar-day span. Students stayed on campus during the week and went home for the intervening weekend. The Honors College confirmed in July that students from Waco and Temple completed the residential program at Penland Residence Hall.
 
-## Recent Activity Evidence
-January 2026 grant announcement for expansion.
+## Cost and eligibility
 
-## Program Overview
-Baylor Examined Life Scholars is a draft venue dossier for a Academic, Pre-college, academic program in Waco, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: unknown.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: Baylor Campus.
-
-City/region anchor: Waco, TX.
-
-## Contact and Enrollment
-Official site: https://news.web.baylor.edu/news/story/2026/january/baylor-receives-teagle-foundation-grant-expand-examined-life-secondary-school
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- The exact session duration still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+Participation was free, including lodging, meals, materials and school-year events. Applicants had to be rising high school seniors from the Waco area. Baylor requested a transcript and one recommendation. Contact Kristy_Brischke@baylor.edu about eligibility and future applications.
 
 ## Sources
-- https://news.web.baylor.edu/news/story/2026/january/baylor-receives-teagle-foundation-grant-expand-examined-life-secondary-school
+
+- [Program and dates](https://examinedlifescholars.web.baylor.edu/)
+- [Cost and eligibility](https://examinedlifescholars.web.baylor.edu/about-program/faqs)
+- [Residential schedule](https://examinedlifescholars.web.baylor.edu/what-expect/living-campus)
+- [2026 cohort report](https://honors.baylor.edu/news/story/2026/examined-life-scholars-first-residential-summer-program-deepens-learning-and)
+- [Admissions contact](https://examinedlifescholars.web.baylor.edu/about-program/how-apply)

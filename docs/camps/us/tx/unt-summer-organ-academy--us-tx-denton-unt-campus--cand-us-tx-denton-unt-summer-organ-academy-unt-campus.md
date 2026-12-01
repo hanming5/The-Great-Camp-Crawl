@@ -22,20 +22,20 @@ camp_types:
 - overnight
 priority_flags:
   college_precollege: true
-  one_week_plus: true
+  one_week_plus: false
 languages_found:
 - English
 source_language_primary: English
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 6
+  max_days: 6
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 30
+  amount_max: 30
+  boarding_included: true
 ages:
   min: null
   max: null
@@ -47,27 +47,27 @@ operator:
   type: university
 website:
   canonical_url: https://music.unt.edu/camps/summer-organ-academy.html
-  admissions_url: null
+  admissions_url: https://app.getacceptd.com/untmusicworkshops
   session_dates_url: https://music.unt.edu/camps/summer-organ-academy.html
-  pricing_url: null
+  pricing_url: https://music.unt.edu/camps/summer-organ-academy.html
 contact:
-  email: null
-  phone: null
+  email: music.camps@unt.edu
+  phone: (940) 369-6541
 location:
-  address: null
-  postal_code: null
+  address: 1155 Union Circle
+  postal_code: 76203-5017
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
   overnight_source_url: https://music.unt.edu/camps/summer-organ-academy.html
-  recent_activity_source_url: null
-  duration_source_url: null
-  pricing_source_url: null
+  recent_activity_source_url: https://music.unt.edu/camps/summer-organ-academy.html
+  duration_source_url: https://music.unt.edu/camps/summer-organ-academy.html
+  pricing_source_url: https://music.unt.edu/camps/summer-organ-academy.html
 tags:
 - us
 - tx
@@ -81,54 +81,18 @@ tags:
 draft_status: draft
 ---
 
-# UNT Summer Organ Academy at UNT Campus
+# UNT Summer Organ Academy
 
-## Quick Take
-UNT Summer Organ Academy is a draft venue dossier for a Arts, Music, Organ program in Denton, TX.
+High school and undergraduate musicians study organ repertoire, improvisation and liturgical playing at the University of North Texas in Denton. The academy includes a Dallas field trip and student recitals.
 
-## Verified Facts
-- Operator: University of North Texas
-- Venue: UNT Campus
-- Location: Denton, TX
-- Canonical URL: https://music.unt.edu/camps/summer-organ-academy.html
-- Program family: Arts, Music, Organ, Pre-college, arts, music
+## 2026 residential session
 
-## Overnight Evidence
-Overnight campers will check into the residence hall.
+Overnight students checked in June 8. Instruction ended June 13, with the option to check out June 14. The six-day session included lessons, housing and campus meals.
 
-## Recent Activity Evidence
-June 8-13, 2026.
+## What families paid
 
-## Program Overview
-UNT Summer Organ Academy is a draft venue dossier for a Arts, Music, Organ program in Denton, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: unknown.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: UNT Campus.
-
-City/region anchor: Denton, TX.
-
-## Contact and Enrollment
-Official site: https://music.unt.edu/camps/summer-organ-academy.html
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- The exact session duration still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+A donor covered the 2026 cost of attendance except for a $30 registration fee. UNT valued the overnight package at $1,150. Students also paid for two meals on the trip to Dallas. The 2026 award applied to that season. Contact music.camps@unt.edu or (940) 369-6541 for future costs.
 
 ## Sources
-- https://music.unt.edu/camps/summer-organ-academy.html
+
+- [UNT dates, donor funding, costs and housing](https://music.unt.edu/camps/summer-organ-academy.html)

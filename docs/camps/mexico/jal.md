@@ -1,7 +1,7 @@
-# Mexico / Jalisco
+# Programs in Jalisco
 
-## Venue records
+[All regions in Mexico](../index.md#mexico)
 
-- [Campamento La Canada Summer Camp](jal/campamento-la-canada-summer-camp--mx-jal-ixtlahuacan-de-los-membrillos-campamento-la-canada--campamento-la-canada-ixtlahuacan-membrillos-jal.md)
-- [Sample Jalisco Residential Adventure Camp](jal/sample-jalisco-residential-adventure-camp--mexico-jal-guadalajara-sede-bosque--mexico-jal-guadalajara-sede-bosque.md)
-- [Sample Jalisco Residential Adventure Camp](jal/sample-jalisco-residential-adventure-camp--mx-jal-guadalajara-sede-bosque--mexico-jal-guadalajara-sede-bosque-sample-adventure-camp.md)
+| Program | City or area |
+| --- | --- |
+| [Campamento La Cañada Summer Camp](jal/campamento-la-canada-summer-camp--mx-jal-ixtlahuacan-de-los-membrillos-campamento-la-canada--campamento-la-canada-ixtlahuacan-membrillos-jal.md) | Ixtlahuacán de los Membrillos |

@@ -26,44 +26,44 @@ activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
   min_days: 14
-  max_days: 28
+  max_days: 21
 pricing:
   currency: CAD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 4000
+  amount_max: 7200
+  boarding_included: true
 ages:
-  min: 13
+  min: null
   max: 17
 grades:
   min: null
   max: null
 operator:
   name: St. Michaels University School
-  type: university
+  type: independent-school
 website:
-  canonical_url: https://smus.ca/camps/overnight/risingleaders
-  admissions_url: null
-  session_dates_url: https://smus.ca/camps/overnight/risingleaders
-  pricing_url: https://smus.ca/camps/overnight/risingleaders
+  canonical_url: https://www.smus.ca/camps/overnight/risingleaders
+  admissions_url: https://www.smus.ca/camps/contact
+  session_dates_url: https://www.smus.ca/camps/overnight/risingleaders
+  pricing_url: https://www.smus.ca/camps/overnight/risingleaders
 contact:
-  email: null
-  phone: null
+  email: camps@smus.ca
+  phone: +1 250-370-6117
 location:
-  address: null
-  postal_code: null
+  address: 3400 Richmond Road
+  postal_code: V8P 4P5
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
   confidence: high
-  last_verified: '2026-04-13'
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://smus.ca/camps/overnight/risingleaders
-  recent_activity_source_url: https://smus.ca/camps/overnight/risingleaders
-  duration_source_url: https://smus.ca/camps/overnight/risingleaders
-  pricing_source_url: https://smus.ca/camps/overnight/risingleaders
+  overnight_source_url: https://www.smus.ca/camps/overnight/risingleaders
+  recent_activity_source_url: https://www.smus.ca/camps/overnight/risingleaders
+  duration_source_url: https://www.smus.ca/camps/overnight/risingleaders
+  pricing_source_url: https://www.smus.ca/camps/overnight/risingleaders
 tags:
 - canada
 - bc
@@ -77,57 +77,16 @@ draft_status: draft
 
 # Rising Leaders Camp at St. Michaels University School
 
-## Quick Take
-SMUS Rising Leaders is a boarding-school-hosted overnight leadership program with both two-week and four-week options.
+Campers at St. Michaels University School work in teams to design and lead a workshop, practice public speaking and take part in service projects. The school welcomes students at all English levels. [Rising Leaders Camp](https://www.smus.ca/camps/overnight/risingleaders).
 
-## Verified Facts
-- Operator: St. Michaels University School
-- Venue: St. Michaels University School
-- Location: Victoria, BC
-- Canonical URL: https://smus.ca/camps/overnight/risingleaders
-- Program family: leadership, academic
-- Known duration signal: 2 or 4 weeks
-- Recent activity signal: active within the repo's 24-month window heuristic
+## Summer 2027 sessions
 
-## Overnight Evidence
-Official overnight camp materials list Rising Leaders as an overnight camp and the schedule documents include lights-out and boarding routines.
+SMUS lists July 4 to 17 (14 calendar days) and July 25 to August 14 (21 calendar days). The camp details give ages 12 to 17, while the description gives ages 13 to 17. Families considering enrollment for a 12-year-old should confirm eligibility with the camp office. Registration is scheduled to open January 5, 2027. [Dates and eligibility](https://www.smus.ca/camps/overnight/risingleaders).
 
-## Recent Activity Evidence
-Current official page says registration is open for Summer 2026 and lists dates of July 5–August 1, 2026.
+## Overnight fees
 
-## Program Overview
-SMUS Rising Leaders is a boarding-school-hosted overnight leadership program with both two-week and four-week options.
+SMUS lists CAD 4,000 for domestic campers and CAD 7,200 for international campers. The page does not specify whether both session lengths have the same fee. [Published program fees](https://www.smus.ca/camps/overnight/risingleaders).
 
-## Ages and Grades
-Ages 13-17.
+## Contact and enrollment
 
-Derived age range: 13-17.
-
-## Session Length and Structure
-Duration guess: 2 or 4 weeks.
-
-Min days: 14; max days: 28.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Current official page lists domestic overnight fees of $2,800 for 2 weeks or $5,400 for 4 weeks, and international overnight fees of $4,300 or $8,100.
-
-## Location and Venue Notes
-Venue anchor: St. Michaels University School.
-
-City/region anchor: Victoria, BC.
-
-Notes: Open to all English levels according to the camp page. Open to all English levels according to the camp page.
-
-## Contact and Enrollment
-Official site: https://smus.ca/camps/overnight/risingleaders
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Official contact details still need to be captured.
-
-## Sources
-- https://smus.ca/camps/overnight/risingleaders
-- https://www.smus.ca/camps/overnight/risingleaders
+SMUS Camps, 3400 Richmond Road, Victoria, BC V8P 4P5. Call +1 250-370-6117 or email camps@smus.ca. [Camp office and registration](https://www.smus.ca/camps/contact).

@@ -1,5 +1,7 @@
-# Mexico / Guanajuato
+# Programs in Guanajuato
 
-## Venue records
+[All regions in Mexico](../index.md#mexico)
 
-- [Campamento De Verano Camp Los Huizaches](gto/campamento-de-verano-camp-los-huizaches--mx-gto-san-miguel-de-allende-camp-los-huizaches--camp-los-huizaches-san-miguel-de-allende-gto.md)
+| Program | City or area |
+| --- | --- |
+| [Campamento de Verano Camp Los Huizaches](gto/campamento-de-verano-camp-los-huizaches--mx-gto-san-miguel-de-allende-camp-los-huizaches--camp-los-huizaches-san-miguel-de-allende-gto.md) | San Miguel de Allende |

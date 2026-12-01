@@ -2,6 +2,8 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState, startTransition, type FormEvent } from "react";
 import Link from "next/link";
+import regionNames from "@/lib/regions.json";
+import { cleanText, formatBounds, formatCampPrice, formatDuration, formatLocation, formatTags } from "@/lib/camp-display";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import {
@@ -16,6 +18,13 @@ import {
 } from "@/lib/api";
 
 const PAGE_SIZE = 25;
+const regionsByCode: Record<string, Record<string, string>> = regionNames;
+
+function regionLabel(code: string, country: string) {
+  if (country) return regionsByCode[country]?.[code] ?? code;
+  const names = Object.values(regionsByCode).flatMap(regions => regions[code] ? [regions[code]] : []);
+  return names.length ? names.join(" / ") : code;
+}
 
 const COUNTRY_LABELS: Record<string, string> = {
   US: "United States",
@@ -23,13 +32,8 @@ const COUNTRY_LABELS: Record<string, string> = {
   MX: "Mexico",
 };
 
-const PRICE_OPTIONS = [
-  { value: "500", label: "Under $500" },
-  { value: "1000", label: "Under $1,000" },
-  { value: "2500", label: "Under $2,500" },
-  { value: "5000", label: "Under $5,000" },
-  { value: "10000", label: "Under $10,000" },
-];
+const PRICE_LIMITS = [500, 1000, 2500, 5000, 10000];
+const CURRENCIES = ["USD", "CAD", "MXN"];
 
 const FACET_LABEL_OVERRIDES: Record<string, string> = {
   "4 h": "4-H",
@@ -38,20 +42,15 @@ const FACET_LABEL_OVERRIDES: Record<string, string> = {
   steam: "STEAM",
   stem: "STEM",
   ymca: "YMCA",
+  "pre college": "Pre-College",
+  precollege: "Pre-College",
+  "college precollege": "Pre-College",
   "college pre college": "Pre-College",
-  "faith based camps and retreats": "Faith-Based Retreats",
+  "faith based camps and retreats": "Faith-Based Camps and Retreats",
   "research program": "Research Program",
   "residential academic": "Residential Academic",
   "traditional overnight camps": "Traditional Overnight Camps",
 };
-
-const LOW_SIGNAL_TAGS = new Set([
-  "overnight",
-  "residential",
-  "residential overnight",
-  "overnight residential",
-  "unknown",
-]);
 
 const SHORTLIST_STATUS_LABELS: Record<ShortlistStatus, string> = {
   interested: "Interested",
@@ -71,25 +70,10 @@ const SHORTLIST_STATUS_COLORS: Record<ShortlistStatus, string> = {
 
 const EMPTY_SHORTLIST_MAP = new Map<number, ShortlistItem>();
 
-function parseJsonArray(value: string | null): string[] {
-  if (!value) return [];
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
 function parsePositiveInt(value: string | null): number | null {
   if (!value) return null;
   const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-}
-
-function toPositiveNumber(value: number | null | undefined): number | null {
-  if (value == null || !Number.isFinite(value) || value <= 0) return null;
-  return value;
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
 function normalizeFacetValue(value: string): string {
@@ -122,96 +106,12 @@ function formatCount(value: number | null | undefined): string {
   return new Intl.NumberFormat("en-US").format(value);
 }
 
-function formatLocation(camp: Camp): string {
-  const parts = [camp.city, camp.region, formatCountry(camp.country)].filter(Boolean);
-  return parts.length > 0 ? parts.join(", ") : "Location not confirmed";
-}
-
-function normalizeComparableText(value: string | null | undefined): string {
-  return (value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-}
-
-function formatCurrencyValue(amount: number, currency: string | null | undefined): string {
-  const normalizedCurrency = currency && currency.length === 3 ? currency.toUpperCase() : "USD";
-  try {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: normalizedCurrency,
-      maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    }).format(amount);
-  } catch {
-    return `$${amount.toLocaleString("en-US")}`;
-  }
-}
-
-function formatPriceRange(camp: Camp): string | null {
-  const min = toPositiveNumber(camp.pricing_min);
-  const max = toPositiveNumber(camp.pricing_max);
-  if (!min && !max) return null;
-  if (min && max && min !== max) {
-    return `${formatCurrencyValue(min, camp.pricing_currency)}-${formatCurrencyValue(max, camp.pricing_currency)}`;
-  }
-  return formatCurrencyValue(min ?? max ?? 0, camp.pricing_currency);
-}
-
-function formatAgeRange(camp: Camp): string | null {
-  const min = toPositiveNumber(camp.ages_min);
-  const max = toPositiveNumber(camp.ages_max);
-  if (!min && !max) return null;
-  if (min && max && min !== max) return `Ages ${min}-${max}`;
-  return `Age ${min ?? max}`;
-}
-
-function formatGradeRange(camp: Camp): string | null {
-  const min = toPositiveNumber(camp.grades_min);
-  const max = toPositiveNumber(camp.grades_max);
-  if (!min && !max) return null;
-  if (min && max && min !== max) return `Grades ${min}-${max}`;
-  return `Grade ${min ?? max}`;
-}
-
-function formatDurationRange(camp: Camp): string | null {
-  const min = toPositiveNumber(camp.duration_min_days);
-  const max = toPositiveNumber(camp.duration_max_days);
-  if (!min && !max) return null;
-  if (min && max && min !== max) return `${min}-${max} days`;
-  const value = min ?? max;
-  return value === 1 ? "1 day" : `${value} days`;
-}
-
-function formatBudgetLabel(value: number | null): string | null {
-  if (!value) return null;
-  const option = PRICE_OPTIONS.find((item) => Number(item.value) === value);
-  return option?.label ?? `Under ${formatCurrencyValue(value, "USD")}`;
-}
-
 function buildPlanTargetLabel(plan: SummerPlan | null): string | null {
   if (!plan) return null;
   const parts: string[] = [];
   if (plan.target_age != null) parts.push(`Age ${plan.target_age}`);
   if (plan.target_grade != null) parts.push(`Grade ${plan.target_grade}`);
   return parts.length > 0 ? parts.join(" · ") : null;
-}
-
-function collectCampTags(camp: Camp): Array<{ label: string; tone: "family" | "neutral" }> {
-  const tags: Array<{ label: string; tone: "family" | "neutral" }> = [];
-  const seen = new Set<string>();
-
-  for (const family of parseJsonArray(camp.program_family)) {
-    const normalized = normalizeFacetValue(family);
-    if (!normalized || LOW_SIGNAL_TAGS.has(normalized) || seen.has(normalized)) continue;
-    seen.add(normalized);
-    tags.push({ label: humanizeFacet(family), tone: "family" });
-  }
-
-  for (const type of parseJsonArray(camp.camp_types)) {
-    const normalized = normalizeFacetValue(type);
-    if (!normalized || LOW_SIGNAL_TAGS.has(normalized) || seen.has(normalized)) continue;
-    seen.add(normalized);
-    tags.push({ label: humanizeFacet(type), tone: "neutral" });
-  }
-
-  return tags.slice(0, 6);
 }
 
 export default function CampCatalogPage() {
@@ -227,7 +127,11 @@ function CampCatalogInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuth();
-  const searchFormRef = useRef<HTMLFormElement>(null);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  // undefined while loading, null if facets could not be fetched.
+  const [stats, setStats] = useState<CampStats | null>();
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const addToPlanId = searchParams.get("addToPlan");
@@ -237,13 +141,23 @@ function CampCatalogInner() {
   const search = searchParams.get("q") ?? "";
   const country = (searchParams.get("country") ?? "").toUpperCase();
   const region = (searchParams.get("region") ?? "").toUpperCase();
-  const programFamily = searchParams.get("program_family") ?? "";
-  const priceMax = parsePositiveInt(searchParams.get("price_max"));
+  const requestedFamily = searchParams.get("program_family") ?? "";
+  const familyKey = normalizeFacetValue(requestedFamily).replace(/ /g, "-");
+  const hasFamilyCounts = stats?.program_family_counts != null;
+  const programFamily = hasFamilyCounts ? (stats?.program_family_aliases?.[familyKey] ?? familyKey) : requestedFamily;
+  // Older servers search the serialized JSON with LIKE. Include the string delimiters to match whole tags.
+  const familyQuery = !programFamily ? undefined : hasFamilyCounts ? programFamily : JSON.stringify(programFamily);
+  const requestedPriceMax = parsePositiveInt(searchParams.get("price_max"));
+  const supportsBudget = stats?.supports_price_currency === true;
+  const priceMax = supportsBudget ? requestedPriceMax : null;
+  const waitingForStats = stats === undefined && Boolean(requestedFamily || requestedPriceMax);
+  const selectedCurrency = searchParams.get("currency");
+  const currency = CURRENCIES.includes(selectedCurrency ?? "") ? selectedCurrency! : country === "CA" ? "CAD" : country === "MX" ? "MXN" : "USD";
+  const budgetLabel = requestedPriceMax == null ? "" : `Up to ${formatCount(requestedPriceMax)} ${currency}`;
   const overnightOnly = searchParams.get("overnight") === "1";
   const ageMatchEnabled = searchParams.get("age_match") !== "0";
 
   const [data, setData] = useState<CampListResponse | null>(null);
-  const [stats, setStats] = useState<CampStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadedPlanState, setLoadedPlanState] = useState<{
     planId: number | null;
@@ -388,6 +302,7 @@ function CampCatalogInner() {
 
     async function loadCamps() {
       setLoading(true);
+      if (waitingForStats) return;
       try {
         const applyPlanMatch =
           Boolean(planContext) &&
@@ -400,8 +315,9 @@ function CampCatalogInner() {
           q: search || undefined,
           country: country || undefined,
           region: region || undefined,
-          program_family: programFamily || undefined,
-          price_max: priceMax || undefined,
+          program_family: familyQuery,
+          price_max: priceMax ?? undefined,
+          price_currency: priceMax ? currency : undefined,
           overnight: overnightOnly ? true : undefined,
           ages_min: applyPlanMatch && planContext?.target_age != null ? planContext.target_age : undefined,
           ages_max: applyPlanMatch && planContext?.target_age != null ? planContext.target_age : undefined,
@@ -429,10 +345,10 @@ function CampCatalogInner() {
     return () => {
       cancelled = true;
     };
-  }, [ageMatchEnabled, country, overnightOnly, page, planContext, priceMax, programFamily, region, search]);
+  }, [ageMatchEnabled, country, currency, familyQuery, overnightOnly, page, planContext, priceMax, region, retryCount, search, waitingForStats]);
 
   useEffect(() => {
-    api.camps.stats().then(setStats).catch(console.error);
+    api.camps.stats().then(setStats).catch(() => setStats(null));
   }, []);
 
   useEffect(() => {
@@ -488,6 +404,7 @@ function CampCatalogInner() {
       region: null,
       program_family: null,
       price_max: null,
+      currency: null,
       overnight: null,
       age_match: null,
       page: null,
@@ -504,26 +421,31 @@ function CampCatalogInner() {
     ageMatchEnabled &&
     (planContext?.target_age != null || planContext?.target_grade != null);
 
-  const countryEntries = stats
-    ? Object.entries(stats.by_country).sort((a, b) => (COUNTRY_LABELS[a[0]] ?? a[0]).localeCompare(COUNTRY_LABELS[b[0]] ?? b[0]))
-    : [];
-
+  const countryEntries = Object.entries(COUNTRY_LABELS);
   const countryRegions = stats?.regions_by_country;
   const usingGlobalRegions = Boolean(country && stats && !countryRegions);
   const regionSource = (country && countryRegions ? countryRegions[country] : stats?.by_region) ?? {};
 
-  const regionEntries = Object.entries(regionSource).sort((a, b) => a[0].localeCompare(b[0]));
+  const regionEntries = Object.entries(regionSource)
+    .filter(([code]) => !usingGlobalRegions || !regionsByCode[country] || code in regionsByCode[country])
+    .sort(([a], [b]) => regionLabel(a, country).localeCompare(regionLabel(b, country)));
 
   const allFamilyEntries = stats
-    ? Object.entries(stats.by_program_family)
+    ? Object.entries(stats.program_family_counts ?? stats.by_program_family)
         .filter(([value, count]) => count > 0 && normalizeFacetValue(value) !== "unknown")
         .sort((a, b) => b[1] - a[1] || humanizeFacet(a[0]).localeCompare(humanizeFacet(b[0])))
     : [];
-
-  const visibleFamilyEntries =
-    !programFamily || allFamilyEntries.some(([value]) => value === programFamily)
-      ? allFamilyEntries.slice(0, 10)
-      : [[programFamily, stats?.by_program_family[programFamily] ?? 0], ...allFamilyEntries.slice(0, 9)];
+  const legacyLabelCounts = new Map<string, number>();
+  if (!hasFamilyCounts) {
+    for (const [value] of allFamilyEntries) {
+      const label = humanizeFacet(value);
+      legacyLabelCounts.set(label, (legacyLabelCounts.get(label) ?? 0) + 1);
+    }
+  }
+  function familyLabel(value: string) {
+    const label = humanizeFacet(value);
+    return (legacyLabelCounts.get(label) ?? 0) > 1 ? `${label} (${value})` : label;
+  }
 
   const activeFilters: Array<{ label: string; clear: Record<string, string | null> }> = [];
   if (search) {
@@ -540,20 +462,20 @@ function CampCatalogInner() {
   }
   if (region) {
     activeFilters.push({
-      label: `Region: ${region}`,
+      label: regionLabel(region, country),
       clear: { region: null, page: null },
     });
   }
   if (programFamily) {
     activeFilters.push({
-      label: humanizeFacet(programFamily),
+      label: familyLabel(programFamily),
       clear: { program_family: null, page: null },
     });
   }
   if (priceMax) {
     activeFilters.push({
-      label: formatBudgetLabel(priceMax) ?? `Under ${formatCurrencyValue(priceMax, "USD")}`,
-      clear: { price_max: null, page: null },
+      label: budgetLabel,
+      clear: { price_max: null, currency: null, page: null },
     });
   }
   if (overnightOnly) {
@@ -564,27 +486,11 @@ function CampCatalogInner() {
   }
 
   return (
-    <div className="space-y-6 text-slate-900">
-      <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.16),_transparent_42%),linear-gradient(180deg,_#ffffff_0%,_#f8fafc_100%)] px-6 py-7 shadow-sm sm:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Camp catalog</p>
-            <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-[2.6rem]">
-              Search the residential camp database with cleaner signals.
-            </h1>
-            <p className="max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-              Filter the curated catalog by destination, program family, budget, and plan fit instead of digging through raw search results.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:min-w-[26rem]">
-            <MetricCard label="Programs" value={formatCount(stats?.total)} />
-            <MetricCard label="Countries" value={formatCount(stats ? Object.keys(stats.by_country).length : null)} />
-            <MetricCard label="Regions" value={formatCount(stats ? Object.keys(stats.by_region).length : null)} />
-            <MetricCard label="Families" value={formatCount(stats ? Object.keys(stats.by_program_family).length : null)} />
-          </div>
-        </div>
-      </section>
+    <div className="catalog-page">
+      <header className="catalog-heading">
+        <h1>Camp catalog</h1>
+        <p>Find a program by location or interest. Use the overnight filter to see records with confirmed stays.</p>
+      </header>
 
       {addToPlanId && planState === "ready" && planContext && (
         <section className="rounded-[24px] border border-sky-200 bg-sky-50/80 px-5 py-4 shadow-sm">
@@ -654,370 +560,89 @@ function CampCatalogInner() {
         </section>
       )}
 
-      <section className="rounded-[26px] border border-slate-200 bg-white px-4 py-4 shadow-sm sm:px-5">
-        <form ref={searchFormRef} onSubmit={handleSearchSubmit} className="flex flex-col gap-3 lg:flex-row">
-          <label className="relative flex-1">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400">Search</span>
-            <input
-              key={search}
-              ref={searchInputRef}
-              name="q"
-              type="text"
-              defaultValue={search}
-              placeholder="Camp name, city, or operator"
-              className="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 pl-20 text-sm text-slate-900 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-            />
-          </label>
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center rounded-2xl bg-slate-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
-          >
-            Search
+      <div className="catalog-layout">
+        <aside className="filter-panel" aria-label="Catalog filters">
+          <h2 className="filter-heading">Filters</h2>
+          <button className="filter-toggle" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters} aria-controls="catalog-filters">
+            {showFilters ? "Hide filters" : "Show filters"}{activeFilters.length ? ` (${activeFilters.length})` : ""}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              searchFormRef.current?.reset();
-              if (searchInputRef.current) {
-                searchInputRef.current.value = "";
-                searchInputRef.current.focus();
-              }
-              updateQuery({ q: null, page: null });
-            }}
-            className="inline-flex items-center justify-center rounded-2xl border border-slate-300 px-5 py-3 text-sm font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-900"
-          >
-            Clear
-          </button>
-        </form>
-
-        <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-medium text-slate-900">Destination</p>
-                <p className="text-xs text-slate-500">Pick a country first, then narrow to a region.</p>
-              </div>
-              {country && (
-                <button
-                  type="button"
-                  onClick={() => updateQuery({ country: null, region: null, page: null })}
-                  className="text-xs font-medium text-slate-500 transition hover:text-slate-900"
-                >
-                  Clear country
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => updateQuery({ country: null, region: null, page: null })}
-                className={`rounded-full px-3 py-2 text-sm font-medium transition ${
-                  !country
-                    ? "bg-slate-900 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                }`}
-              >
-                All countries
-              </button>
-              {countryEntries.map(([value, count]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() =>
-                    updateQuery({
-                      country: country === value ? null : value,
-                      region: null,
-                      page: null,
-                    })
-                  }
-                  className={`rounded-full px-3 py-2 text-sm font-medium transition ${
-                    country === value
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                  }`}
-                >
-                  {formatCountry(value) ?? value} <span className="text-current/70">{formatCount(count)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-3">
-            <label className="space-y-2">
-              <span className="text-sm font-medium text-slate-900">Region</span>
-              <select
-                value={region}
-                onChange={(event) => updateQuery({ region: event.target.value || null, page: null })}
-                className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-              >
-                <option value="">{country ? "All regions in country" : "All regions"}</option>
-                {region && !(region in regionSource) && <option value={region}>{region}</option>}
-                {regionEntries.map(([value, count]) => (
-                  <option key={value} value={value}>
-                    {usingGlobalRegions ? value : `${value} (${count})`}
-                  </option>
-                ))}
-              </select>
-              {usingGlobalRegions && (
-                <span className="block text-xs text-slate-500">Region choices include all countries.</span>
-              )}
-            </label>
-
-            <label className="space-y-2">
-              <span className="text-sm font-medium text-slate-900">Budget</span>
-              <select
-                value={priceMax ? String(priceMax) : ""}
-                onChange={(event) => updateQuery({ price_max: event.target.value || null, page: null })}
-                className="w-full rounded-2xl border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 outline-none transition focus:border-sky-400 focus:ring-4 focus:ring-sky-100"
-              >
-                <option value="">Any budget</option>
-                {PRICE_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
+          <div id="catalog-filters" className={`filter-fields ${showFilters ? "is-open" : ""}`}>
+            <label>Country
+              <select value={country} onChange={e => updateQuery({ country: e.target.value || null, region: null, page: null, currency: requestedPriceMax ? currency : null })}>
+                <option value="">All countries</option>
+                {country && !COUNTRY_LABELS[country] && <option value={country}>{country}</option>}
+                {countryEntries.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
               </select>
             </label>
-
-            <div className="space-y-2">
-              <span className="text-sm font-medium text-slate-900">Signals</span>
-              <div className="flex h-full flex-col justify-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
-                <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-                  <input
-                    type="checkbox"
-                    checked={overnightOnly}
-                    onChange={(event) => updateQuery({ overnight: event.target.checked ? "1" : null, page: null })}
-                    className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
-                  />
-                  Overnight confirmed only
-                </label>
-                {planTargetLabel && planState === "ready" && (
-                  <label className="inline-flex items-center gap-2 text-sm text-slate-700">
-                    <input
-                      type="checkbox"
-                      checked={ageMatchEnabled}
-                      onChange={(event) => updateQuery({ age_match: event.target.checked ? null : "0", page: null })}
-                      className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
-                    />
-                    Match {planTargetLabel}
-                  </label>
-                )}
-              </div>
-            </div>
+            <label>State or province
+              <select value={region} onChange={e => updateQuery({ region: e.target.value || null, page: null })}>
+                <option value="">All regions</option>
+                {region && !regionEntries.some(([value]) => value === region) && <option value={region}>{regionLabel(region, country)}</option>}
+                {regionEntries.map(([value, count]) => <option key={value} value={value}>{regionLabel(value, country)}{usingGlobalRegions ? "" : ` (${count})`}</option>)}
+              </select>
+            </label>
+            <label>Program type
+              <select value={programFamily} onChange={e => updateQuery({ program_family: e.target.value || null, page: null })}>
+                <option value="">All program types</option>
+                {programFamily && !allFamilyEntries.some(([v]) => v === programFamily) && <option value={programFamily}>{humanizeFacet(programFamily)}</option>}
+                {allFamilyEntries.map(([v, count]) => <option key={v} value={v}>{familyLabel(v)}{hasFamilyCounts ? ` (${formatCount(count)})` : ""}</option>)}
+              </select>
+            </label>
+            {supportsBudget && <label>Maximum listed cost
+              <select value={priceMax ? `${currency}:${priceMax}` : ""} onChange={e => {
+                const [unit, limit] = e.target.value.split(":");
+                updateQuery({ currency: unit || null, price_max: limit || null, page: null });
+              }}>
+                <option value="">Any cost</option>
+                {priceMax && !PRICE_LIMITS.includes(priceMax) && <option value={`${currency}:${priceMax}`}>{budgetLabel}</option>}
+                {CURRENCIES.map(unit => <optgroup key={unit} label={unit}>{PRICE_LIMITS.map(limit => <option key={limit} value={`${unit}:${limit}`}>{formatCount(limit)} {unit}</option>)}</optgroup>)}
+              </select>
+            </label>}
+            <label className="filter-checkbox"><input type="checkbox" checked={overnightOnly} onChange={e => updateQuery({ overnight: e.target.checked ? "1" : null, page: null })} />Confirmed overnight only</label>
           </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-medium text-slate-900">Program family</p>
-                <p className="text-xs text-slate-500">Start broad here, then narrow by place or price.</p>
-              </div>
-              {programFamily && (
-                <button
-                  type="button"
-                  onClick={() => updateQuery({ program_family: null, page: null })}
-                  className="text-xs font-medium text-slate-500 transition hover:text-slate-900"
-                >
-                  Clear family
-                </button>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => updateQuery({ program_family: null, page: null })}
-                className={`rounded-full px-3 py-2 text-sm font-medium transition ${
-                  !programFamily
-                    ? "bg-slate-900 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                }`}
-              >
-                All families
-              </button>
-              {visibleFamilyEntries.map(([value, count]) => {
-                const familyValue = String(value);
-                const familyCount = Number(count);
-
-                return (
-                <button
-                  key={familyValue}
-                  type="button"
-                  onClick={() =>
-                    updateQuery({
-                      program_family: programFamily === familyValue ? null : familyValue,
-                      page: null,
-                    })
-                  }
-                  className={`rounded-full px-3 py-2 text-sm font-medium transition ${
-                    programFamily === familyValue
-                      ? "bg-slate-900 text-white"
-                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                  }`}
-                >
-                  {humanizeFacet(familyValue)} <span className="text-current/70">{formatCount(familyCount)}</span>
-                </button>
-                );
-              })}
-            </div>
+        </aside>
+        <section className="catalog-results" aria-label="Catalog search and results">
+          <form onSubmit={handleSearchSubmit} className="guide-search catalog-search" role="search">
+            <label className="sr-only" htmlFor="catalog-query">Search by camp name, city, or operator</label>
+            <input id="catalog-query" key={search} ref={searchInputRef} name="q" type="search" defaultValue={search} placeholder="Name, city, or operator" />
+            <button type="submit">Search</button>
+          </form>
+          {requestedPriceMax && !supportsBudget && stats !== undefined && <p className="catalog-note" role="status">
+            Your saved limit of {formatCount(requestedPriceMax)} {currency} could not be applied. Currency filtering is unavailable. {" "}
+            <button className="underline" onClick={() => updateQuery({ price_max: null, currency: null, page: null })}>Clear saved limit</button>
+          </p>}
+          {activeFilters.length > 0 && <div className="active-filters">
+            {activeFilters.map(f => <button key={Object.keys(f.clear)[0]} aria-label={`Remove ${f.label} filter`} onClick={() => updateQuery(f.clear)}>{f.label} <span aria-hidden="true">×</span></button>)}
+            <button className="reset" onClick={clearAllFilters}>Clear all</button>
+          </div>}
+          <div className="result-heading">
+            <h2 ref={resultsRef} tabIndex={-1} aria-live="polite">{loading ? "Searching…" : data ? `${formatCount(data.total)} ${data.total === 1 ? "record" : "records"}` : "Results unavailable"}</h2>
+            {!loading && data && data.total > 0 && <span>{resultStart}–{resultEnd} of {formatCount(data.total)}</span>}
           </div>
-
-          {activeFilters.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
-              {activeFilters.map((filter) => (
-                <ActiveFilterChip key={filter.label} label={filter.label} onRemove={() => updateQuery(filter.clear)} />
-              ))}
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="rounded-full px-3 py-1.5 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
-              >
-                Clear all
-              </button>
+          {planFilterActive && <p className="catalog-note">Showing records compatible with {planTargetLabel}, including records with unlisted eligibility.</p>}
+          {loading ? <div className="catalog-state" aria-busy="true">Loading catalog records…</div>
+            : !data ? <div className="catalog-state" role="alert">
+              <p>The catalog could not be loaded. Your search and filters are saved in the URL.</p>
+              <button className="catalog-primary" onClick={() => setRetryCount(v => v + 1)}>Try again</button>
             </div>
-          )}
-        </div>
-      </section>
-
-      <section className="rounded-[24px] border border-slate-200 bg-slate-50/70 px-4 py-4 shadow-sm sm:px-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-1">
-            <p className="text-sm font-semibold text-slate-900">
-              {loading
-                ? "Refreshing camps…"
-                : data && data.total > 0
-                  ? `Showing ${resultStart}-${resultEnd} of ${formatCount(data.total)}`
-                  : "No camps match this view"}
-            </p>
-            <p className="text-sm text-slate-600">
-              {country
-                ? `Focused on ${formatCountry(country)}${region ? ` · ${region}` : ""}.`
-                : "Search across the full public catalog."}
-              {programFamily ? ` ${humanizeFacet(programFamily)} is selected.` : ""}
-              {planFilterActive ? ` Matching ${planTargetLabel}.` : ""}
-            </p>
-          </div>
-          {data && data.total > 0 && (
-            <div className="text-sm text-slate-500">
-              Page {page} of {totalPages}
+            : data.items.length === 0 ? <div className="catalog-state"><h3>No matching records</h3>
+              <p>{activeFilters.length ? "Try a different search or remove a filter." : "There are no public records for this view yet."}</p>
+              {activeFilters.length > 0 && <button className="catalog-primary" onClick={clearAllFilters}>Clear filters</button>}
+            </div> : <>
+            <div className="catalog-list">
+              {data.items.map(camp => <CampRow key={camp.id} camp={camp}
+                shortlistItem={shortlistMap.get(camp.id)} canManagePlan={Boolean(planContext && planState === "ready")}
+                onAdd={() => handleAddToPlan(camp.id)} onPass={() => { const item = shortlistMap.get(camp.id); if (item) void handlePassCamp(item.id); }} />)}
             </div>
-          )}
-        </div>
-      </section>
-
-      {loading ? (
-        <div className="py-16 text-center text-sm text-slate-500">Loading camps…</div>
-      ) : !data || data.items.length === 0 ? (
-        <EmptyResults onClear={activeFilters.length > 0 ? clearAllFilters : undefined} />
-      ) : (
-        <>
-          <div className="space-y-3">
-            {data.items.map((camp) => (
-              <CampRow
-                key={camp.id}
-                camp={camp}
-                shortlistItem={shortlistMap.get(camp.id)}
-                canManagePlan={Boolean(planContext && planState === "ready")}
-                onAdd={() => handleAddToPlan(camp.id)}
-                onPass={() => {
-                  const shortlistItem = shortlistMap.get(camp.id);
-                  if (shortlistItem) {
-                    void handlePassCamp(shortlistItem.id);
-                  }
-                }}
-              />
-            ))}
-          </div>
-
-          {totalPages > 1 && (
-            <div className="flex flex-col items-center justify-between gap-3 rounded-[24px] border border-slate-200 bg-white px-4 py-4 shadow-sm sm:flex-row">
-              <button
-                type="button"
-                onClick={() => updateQuery({ page: page > 2 ? String(page - 1) : null })}
-                disabled={page <= 1}
-                className="inline-flex w-full items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
-              >
-                Previous page
-              </button>
-              <span className="text-sm text-slate-500">
-                {resultStart}-{resultEnd} of {formatCount(data.total)}
-              </span>
-              <button
-                type="button"
-                onClick={() => updateQuery({ page: String(Math.min(totalPages, page + 1)) })}
-                disabled={page >= totalPages}
-                className="inline-flex w-full items-center justify-center rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
-              >
-                Next page
-              </button>
-            </div>
-          )}
-        </>
-      )}
+            {totalPages > 1 && <nav className="catalog-pagination" aria-label="Result pages">
+              <button disabled={page <= 1} onClick={() => { updateQuery({ page: String(page - 1) }); resultsRef.current?.focus(); }}>Previous</button>
+              <span>Page {page} of {formatCount(totalPages)}</span>
+              <button disabled={page >= totalPages} onClick={() => { updateQuery({ page: String(page + 1) }); resultsRef.current?.focus(); }}>Next</button>
+            </nav>}
+          </>}
+        </section>
+      </div>
     </div>
-  );
-}
-
-function MetricCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-white/70 bg-white/80 px-4 py-3 backdrop-blur">
-      <div className="text-xs font-medium uppercase tracking-[0.18em] text-slate-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">{value}</div>
-    </div>
-  );
-}
-
-function ActiveFilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onRemove}
-      className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
-    >
-      <span>{label}</span>
-      <span className="text-slate-400">×</span>
-    </button>
-  );
-}
-
-function MetaPill({ label }: { label: string }) {
-  return (
-    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-      {label}
-    </span>
-  );
-}
-
-function TagPill({ label, tone }: { label: string; tone: "family" | "neutral" }) {
-  return (
-    <span
-      className={`rounded-full px-3 py-1 text-xs font-medium ${
-        tone === "family"
-          ? "bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-200"
-          : "bg-slate-100 text-slate-600"
-      }`}
-    >
-      {label}
-    </span>
-  );
-}
-
-function EmptyResults({ onClear }: { onClear?: () => void }) {
-  return (
-    <section className="rounded-[24px] border border-dashed border-slate-300 bg-white px-5 py-14 text-center shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-900">No camps match those filters.</h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Try widening the budget, clearing the family filter, or broadening the destination.
-      </p>
-      {onClear && (
-        <button
-          type="button"
-          onClick={onClear}
-          className="mt-5 inline-flex items-center rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
-        >
-          Clear filters
-        </button>
-      )}
-    </section>
   );
 }
 
@@ -1034,72 +659,33 @@ function CampRow({
   onAdd: () => void;
   onPass: () => void;
 }) {
-  const title = camp.display_name || camp.name;
-  const location = formatLocation(camp);
-  const ageLabel = formatAgeRange(camp);
-  const gradeLabel = formatGradeRange(camp);
-  const durationLabel = formatDurationRange(camp);
-  const priceLabel = formatPriceRange(camp);
-  const tags = collectCampTags(camp);
-  const operatorName =
-    camp.operator_name &&
-    normalizeComparableText(camp.operator_name) !== normalizeComparableText(title)
-      ? camp.operator_name
-      : null;
+  const title = cleanText(camp.display_name) || camp.name;
+  const href = `/camps/${encodeURIComponent(camp.record_id)}`;
+  const facts = [
+    ["Ages", formatBounds(camp.ages_min, camp.ages_max)],
+    ["Grades", formatBounds(camp.grades_min, camp.grades_max)],
+    ["Duration", formatDuration(camp)],
+    ["Listed cost", formatCampPrice(camp)],
+  ].filter(([, value]) => value);
+  const operator = cleanText(camp.operator_name);
+  const types = [...new Set([...formatTags(camp.program_family), ...formatTags(camp.camp_types)].map(humanizeFacet))]
+    .filter(tag => !["Overnight", "Residential", "Overnight Residential", "Residential Overnight"].includes(tag)).slice(0, 4);
 
   return (
-    <article className="rounded-[24px] border border-slate-200 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-px hover:shadow-md [content-visibility:auto] sm:px-5">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0 flex-1 space-y-3">
-          <div className="flex flex-wrap items-start gap-3">
-            <div className="min-w-0 flex-1">
-              <Link
-                href={`/camps/${encodeURIComponent(camp.record_id)}`}
-                className="inline-block text-lg font-semibold tracking-tight text-slate-950 transition hover:text-sky-700"
-              >
-                {title}
-              </Link>
-              <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600">
-                <span>{location}</span>
-                {operatorName && (
-                  <>
-                    <span className="text-slate-300">•</span>
-                    <span>{operatorName}</span>
-                  </>
-                )}
-              </div>
-            </div>
-            {camp.overnight_confirmed && (
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                Overnight confirmed
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {ageLabel && <MetaPill label={ageLabel} />}
-            {gradeLabel && <MetaPill label={gradeLabel} />}
-            {durationLabel && <MetaPill label={durationLabel} />}
-            {priceLabel && <MetaPill label={priceLabel} />}
-          </div>
-
-          {tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <TagPill key={`${tag.tone}-${tag.label}`} label={tag.label} tone={tag.tone} />
-              ))}
-            </div>
-          )}
+    <article className="camp-record">
+      <div className="camp-record-header">
+        <div>
+          <h3><Link href={href}>{title}</Link></h3>
+          <p>{formatLocation(camp) || "Location unlisted"}{operator && operator.toLowerCase() !== title.toLowerCase() && ` · ${operator}`}</p>
         </div>
-
-        <div className="flex flex-col gap-2 lg:min-w-[12rem] lg:items-end">
-          <Link
-            href={`/camps/${encodeURIComponent(camp.record_id)}`}
-            className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-950"
-          >
-            View details
-          </Link>
-
+        <span className={`record-status ${camp.overnight_confirmed ? "confirmed" : ""}`}>{camp.overnight_confirmed ? "Overnight confirmed" : "Overnight unconfirmed"}</span>
+      </div>
+      {facts.length > 0 && <dl className="record-facts">
+        {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>}
+      <div className="record-bottom">
+        {types.length > 0 && <p className="record-types">{types.join(" · ")}</p>}
+        <div className="record-actions">
           {canManagePlan &&
             (shortlistItem ? (
               <div className="flex flex-col items-stretch gap-2 lg:items-end">
@@ -1122,7 +708,7 @@ function CampRow({
               <button
                 type="button"
                 onClick={onAdd}
-                className="inline-flex items-center justify-center rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
+                className="inline-flex items-center justify-center catalog-primary"
               >
                 Add to plan
               </button>

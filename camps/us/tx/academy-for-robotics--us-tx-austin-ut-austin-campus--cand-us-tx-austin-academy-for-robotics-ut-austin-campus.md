@@ -23,7 +23,7 @@ priority_flags:
 languages_found:
 - en
 source_language_primary: en
-activity_status: active
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
   min_days: 6
@@ -49,7 +49,7 @@ website:
   pricing_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
 contact:
   email: academies@cs.utexas.edu
-  phone: 512.471.9799
+  phone: (512) 471-7316
 location:
   address: Gates-Dell Complex, 2317 Speedway, Austin, TX 78712
   postal_code: '78712'
@@ -59,7 +59,7 @@ verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
   confidence: high
-  last_verified: '2026-04-17'
+  last_verified: '2026-12-01'
 evidence:
   overnight_source_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
   recent_activity_source_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
@@ -78,90 +78,18 @@ tags:
 draft_status: draft
 ---
 
-# Academy for Robotics at UT Austin Campus
+# UT Austin Academy for Robotics
 
-## Quick Take
-Academy for Robotics is an active residential pre-college STEM program at UT Austin. The official 2026 page describes it as a 6-day immersive overnight robotics academy for students entering grades 10-12.
+High school students use C++ and Linux to build, program and test robots at the University of Texas at Austin. Students of all experience levels can attend.
 
-## Verified Facts
-- Operator: The University of Texas at Austin
-- Venue: UT Austin Campus
-- Location: Austin, TX
-- Canonical URL: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
-- Program family: STEM, pre-college, stem
-- Known duration signal: 6-day immersive academy
-- Academy tuition: $2,100
-- Academy type: Residential, Overnight
-- Eligibility: Students entering grades 10-12 (Fall 2026)
-- Prerequisites: All skill levels welcome
-- Tools: C++ and Linux
-- Credit: Academy Certificate
-- Contact email: academies@cs.utexas.edu
-- Contact phone: 512.471.9799
+## 2027 residential sessions
 
-## Overnight Evidence
-The official page lists the academy type as “Residential, Overnight.” It also says all activities are hosted on the UT Austin campus, which is where students will stay for the duration of the program. Housing, meals, instruction, and all educational and recreational activities are included in the cost.
+Choose July 11 to 16 or July 18 to 23. Each session lasts six days. The $2,100 tuition includes residence-hall housing, meals, instruction and activities. Limited need-based scholarships are available.
 
-## Recent Activity Evidence
-The official page says “Summer 2026 Enrollment Now Open!” and lists 2026 academy dates as July 26 to July 31.
+## Eligibility and registration
 
-## Program Overview
-Academy for Robotics is a UT Austin summer academy co-hosted by the Department of Computer Science and Texas Robotics. The official page says students apply the fundamentals of mechanical design, programming, and control systems through hands-on robot building and simulation. Students explore intelligent robotics, carry out projects in simulation, and experiment with robots while learning C++ and Linux.
-
-## Ages and Grades
-Ages not yet captured.
-
-Grades captured from the official page:
-- Min grade: 10
-- Max grade: 12
-
-## Session Length and Structure
-Duration captured from the official page:
-- July 26 to July 31, 2026
-- Official wording: 6-day immersive academy
-
-Min days: 6; max days: 6.
-
-This record is not currently flagged as one-week-plus priority.
-
-## Pricing
-Official pricing is captured.
-
-- Currency: USD
-- Amount min: 2100
-- Amount max: 2100
-- Boarding included: true
-
-The official page says housing, meals, instruction, and all educational and recreational activities are included in the cost. It also says scholarships are available on a limited basis, with a scholarship application deadline of April 15, 2026.
-
-## Location and Venue Notes
-Venue anchor: UT Austin Campus.
-
-City/region anchor: Austin, TX.
-
-Primary academic location signal: Gates-Dell Complex, 2317 Speedway, Austin, TX 78712.
-
-Additional location signal: students also spend time in the Engineering Education and Research Center and the Anna Hiss Gym.
-
-Housing signal: students stay on the UT Austin campus for the duration of the program.
-
-## Contact and Enrollment
-Official site: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
-
-Enrollment is handled through the UT Austin Participant Registration Portal linked from the official page. The official FAQ says students do not need to submit an application for the Academy for Robotics; instead they enroll through the portal.
-
-Captured contact details:
-- Email: academies@cs.utexas.edu
-- Phone: 512.471.9799
-
-Enrollment captures contact, emergency, medical, background, and parent/guardian agreement information.
-
-## Open Questions
-- Exact ages still need confirmation.
-- Exact residence hall name is not yet captured.
-- Whether the direct enrollment portal URL should be stored long-term or replaced with the stable program page URL in downstream data.
+Applicants must be entering grades 10 to 12 in fall 2027. UT lists January 31, 2027 as the registration opening date. Contact academies@cs.utexas.edu for academy questions. The Computer Science department phone is (512) 471-7316.
 
 ## Sources
-- https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
-- https://youthprotectionprogram.utexas.edu/camps/
-- https://utdirect.utexas.edu/apps/campus/buildings/information/nlogon/maps/utm/gdc/
+
+- [UT Austin dates, tuition and registration](https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics)

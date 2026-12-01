@@ -1,46 +1,28 @@
-# The Great Camp Crawl
+---
+title: The Great Camp Crawl
+---
 
-Welcome to the working docs site for The Great Camp Crawl.
+# The overnight camp guide
 
-This knowledge base is built around **venue-level records** for overnight programs across the United States, Canada, and Mexico.
+Explore overnight camps and residential youth programs across North America, from a first week at summer camp to a pre-college stay on campus.
+{ .guide-intro }
 
-## What this project tracks
+[Search the camp catalog](https://the-great-camp-crawl.vercel.app/camps){ .md-button .md-button--primary }
 
-- overnight summer camps
-- specialty residential camps
-- sports, arts, academic, and music camps
-- family camps
-- church and faith-based camps and retreats
-- college-run pre-college residential programs
+## Read research records by country
 
-## Core inclusion rules
+<div class="country-links" markdown>
 
-A candidate should only become a final record when it has evidence for:
+- [United States](camps/index.md#united-states)
+- [Canada](camps/index.md#canada)
+- [Mexico](camps/index.md#mexico)
 
-1. overnight or residential participation
-2. a specific physical venue or session location
-3. activity within the last 24 months
+</div>
 
-## Why venue-level files
+## What’s in a program record?
 
-A single operator may run:
-- multiple camps
-- multiple campuses
-- multiple session venues
+Each record brings together the available evidence for one named program at a particular location. Look under **Ages and Grades**, **Session Length and Structure**, and **Pricing** to see whether it could fit your family.
 
-This repository keeps one Markdown file per physical venue so pricing, age ranges, dates, and local details can be tracked accurately.
+Check **Overnight Evidence** for the sleeping arrangement, especially when the operator also offers day sessions. **Open Questions** lists details that still need research. Follow the operator’s sources to check dates, costs and availability for the summer you’re planning.
 
-## Priority lenses
-
-The current research bias favors:
-- college-run pre-college residential programs
-- one-week-plus programs
-- maximum breadth before deep optimization
-
-## Repository references
-
-- `prompts/system/GROUNDING_RULES.md`
-- `prompts/system/OUTPUT_SCHEMA.md`
-- `prompts/system/NAMING_CONVENTIONS.md`
-- `templates/camp.md`
-- `docs/discovery-pipeline.md`
+[Read how programs qualify](methodology.md)

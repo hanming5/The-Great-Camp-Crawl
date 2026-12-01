@@ -1,5 +1,7 @@
-# Canada / Nova Scotia
+# Programs in Nova Scotia
 
-## Venue records
+[All regions in Canada](../index.md#canada)
 
-- [Humanities For Young People Hyp](ns/humanities-for-young-people-hyp--ca-ns-halifax-university-of-king-s-college--humanities-for-young-people-halifax-ns.md)
+| Program | City or area |
+| --- | --- |
+| [Humanities for Young People (HYP)](ns/humanities-for-young-people-hyp--ca-ns-halifax-university-of-king-s-college--humanities-for-young-people-halifax-ns.md) | Halifax |
