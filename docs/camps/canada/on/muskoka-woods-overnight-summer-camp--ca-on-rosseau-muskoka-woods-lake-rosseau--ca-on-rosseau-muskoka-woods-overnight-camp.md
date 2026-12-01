@@ -26,15 +26,15 @@ activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
   min_days: 7
-  max_days: 21
+  max_days: 7
 pricing:
   currency: CAD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 1695
+  amount_max: 2300
+  boarding_included: true
 ages:
-  min: null
-  max: null
+  min: 6
+  max: 16
 grades:
   min: null
   max: null
@@ -44,11 +44,11 @@ operator:
 website:
   canonical_url: https://muskokawoods.com
   admissions_url: null
-  session_dates_url: https://muskokawoods.com
-  pricing_url: null
+  session_dates_url: https://muskokawoods.com/rates-and-dates-for-overnight-summer-camp-in-ontario/
+  pricing_url: https://muskokawoods.com/rates-and-dates-for-overnight-summer-camp-in-ontario/
 contact:
-  email: null
-  phone: null
+  email: info@muskokawoods.com
+  phone: (705) 732-4373
 location:
   address: null
   postal_code: null
@@ -57,13 +57,13 @@ location:
 verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
-  confidence: low
-  last_verified: '2026-04-13'
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
   overnight_source_url: https://muskokawoods.com
-  recent_activity_source_url: https://muskokawoods.com
-  duration_source_url: https://muskokawoods.com
-  pricing_source_url: null
+  recent_activity_source_url: https://muskokawoods.com/rates-and-dates-for-overnight-summer-camp-in-ontario/
+  duration_source_url: https://muskokawoods.com/rates-and-dates-for-overnight-summer-camp-in-ontario/
+  pricing_source_url: https://muskokawoods.com/rates-and-dates-for-overnight-summer-camp-in-ontario/
 tags:
 - ca
 - 'on'
@@ -75,59 +75,28 @@ tags:
 draft_status: draft
 ---
 
-# Muskoka Woods Overnight Summer Camp at Muskoka Woods (Lake Rosseau)
+# Muskoka Woods Overnight Summer Camp
 
-## Quick Take
-Ontario overnight camp explicitly marketed as an overnight summer camp for kids/teens; strong Canadian venue candidate.
+Campers ages 6 to 16 stay in cabins on Lake Rosseau in Ontario. They choose from arts, athletics and waterfront activities. Meals and overnight accommodations are included in the registration price.
 
-## Verified Facts
-- Operator: Muskoka Woods
-- Venue: Muskoka Woods (Lake Rosseau)
-- Location: Rosseau, ON
-- Canonical URL: https://muskokawoods.com/
-- Program family: faith-based, adventure
-- Known duration signal: 1+ weeks (varies)
-- Recent activity signal: active within the repo's 24-month window heuristic
+## Summer 2027 weekly rates
 
-## Overnight Evidence
-Homepage markets Muskoka Woods as Ontario’s premier overnight summer camp for kids and teens.
+Eight seven-day sessions run from July 4 through August 28. The table shows the price for one camper for one regular week, in Canadian dollars before HST.
 
-## Recent Activity Evidence
-Site is actively maintained and includes enrollment for 2026 season.
+| Session | WILD, ages 6 to 8 | Ages 9 to 16 |
+| --- | ---: | ---: |
+| Weeks 1 and 8 | $1,695 | $1,995 |
+| Weeks 2 through 5 | $1,850 | $2,300 |
+| Weeks 6 and 7 | $1,750 | $2,200 |
 
-## Program Overview
-Ontario overnight camp explicitly marketed as an overnight summer camp for kids/teens; strong Canadian venue candidate.
+**Classic** runs August 29 through September 3, six days for teens ages 13 to 16. It costs $1,995 CAD before HST. Muskoka Woods also offers a separately named four-week CEO Leadership Program for ages 15 to 17 at $7,500 CAD before HST.
 
-## Ages and Grades
-Kids/teens ages ~6–16; program tracks by age group.
+## Registration
 
-## Session Length and Structure
-Duration guess: 1+ weeks (varies).
-
-Min days: 7; max days: 21.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: Muskoka Woods (Lake Rosseau).
-
-City/region anchor: Rosseau, ON.
-
-Notes: Canadian faith-based camp/resort model; confirm exact municipal address for normalization. Canadian faith-based camp/resort model; confirm exact municipal address for normalization.
-
-## Contact and Enrollment
-Official site: https://muskokawoods.com/
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- The exact physical venue still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+Registration requires a $400 deposit per camper per week. Final payment is due April 15, 2027. Families registering after that date pay in full. Contact info@muskokawoods.com or (705) 732-4373.
 
 ## Sources
-- https://muskokawoods.com
+
+- [2027 session dates, prices and inclusions](https://muskokawoods.com/rates-and-dates-for-overnight-summer-camp-in-ontario/)
+- [Overnight camp and age groups](https://muskokawoods.com/)
+- [Camp contact](https://muskokawoods.com/contact/)

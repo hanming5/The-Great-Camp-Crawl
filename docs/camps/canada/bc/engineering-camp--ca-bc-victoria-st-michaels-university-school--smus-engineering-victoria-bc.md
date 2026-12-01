@@ -26,13 +26,13 @@ source_language_primary: en
 activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: 14
+  min_days: 13
   max_days: 14
 pricing:
   currency: CAD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 2600
+  amount_max: 5000
+  boarding_included: true
 ages:
   min: 13
   max: 17
@@ -41,30 +41,30 @@ grades:
   max: null
 operator:
   name: St. Michaels University School
-  type: university
+  type: independent-school
 website:
-  canonical_url: https://smus.ca/camps/overnight/engineering
-  admissions_url: null
-  session_dates_url: https://smus.ca/camps/overnight/engineering
-  pricing_url: https://smus.ca/camps/overnight/engineering
+  canonical_url: https://www.smus.ca/camps/overnight/engineering
+  admissions_url: https://www.smus.ca/camps/contact
+  session_dates_url: https://www.smus.ca/camps/overnight/engineering
+  pricing_url: https://www.smus.ca/camps/overnight/engineering
 contact:
-  email: null
-  phone: null
+  email: camps@smus.ca
+  phone: +1 250-370-6117
 location:
-  address: null
-  postal_code: null
+  address: 3400 Richmond Road
+  postal_code: V8P 4P5
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
   confidence: high
-  last_verified: '2026-04-13'
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://smus.ca/camps/overnight/engineering
-  recent_activity_source_url: https://smus.ca/camps/overnight/engineering
-  duration_source_url: https://smus.ca/camps/overnight/engineering
-  pricing_source_url: https://smus.ca/camps/overnight/engineering
+  overnight_source_url: https://www.smus.ca/camps/overnight/engineering
+  recent_activity_source_url: https://www.smus.ca/camps/overnight/engineering
+  duration_source_url: https://www.smus.ca/sites/default/files/2024-10/Engineering%20Camp.pdf
+  pricing_source_url: https://www.smus.ca/camps/overnight/engineering
 tags:
 - canada
 - bc
@@ -79,57 +79,16 @@ draft_status: draft
 
 # Engineering Camp at St. Michaels University School
 
-## Quick Take
-SMUS offers a two-week overnight engineering camp housed within its boarding-school summer program.
+Students ages 13 to 17 design and test engineering projects with Byte Camp at St. Michaels University School in Victoria. Projects use circuits, coding, 3D design and robotics. The program welcomes beginners and asks for advanced English.
 
-## Verified Facts
-- Operator: St. Michaels University School
-- Venue: St. Michaels University School
-- Location: Victoria, BC
-- Canonical URL: https://smus.ca/camps/overnight/engineering
-- Program family: engineering, stem, computing
-- Known duration signal: 2 weeks
-- Recent activity signal: active within the repo's 24-month window heuristic
+## Summer 2027 session
 
-## Overnight Evidence
-Official materials list the Engineering camp under overnight camps and provide overnight pricing and a two-week schedule.
+SMUS lists July 4 to 17, 2027. The detailed schedule has domestic campers leave July 16 and international campers leave July 17. That gives families 13 or 14 calendar days on campus, including arrival and departure. Registration is scheduled to open January 5, 2027. [Engineering Camp](https://www.smus.ca/camps/overnight/engineering) Â· [Daily schedule](https://www.smus.ca/sites/default/files/2024-10/Engineering%20Camp.pdf).
 
-## Recent Activity Evidence
-Current official page says registration is open for Summer 2026 and lists dates July 5–18, 2026.
+## Overnight fees
 
-## Program Overview
-SMUS offers a two-week overnight engineering camp housed within its boarding-school summer program.
+The school's 2027 overnight fee is CAD 2,600 for domestic campers and CAD 5,000 for international campers. [Published program fees](https://www.smus.ca/camps/overnight/engineering).
 
-## Ages and Grades
-Ages 13-17; advanced English level noted on the official page.
+## Contact and enrollment
 
-Derived age range: 13-17.
-
-## Session Length and Structure
-Duration guess: 2 weeks.
-
-Min days: 14; max days: 14.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Current official page lists domestic overnight fee of $2,800 and international overnight fee of $4,500.
-
-## Location and Venue Notes
-Venue anchor: St. Michaels University School.
-
-City/region anchor: Victoria, BC.
-
-Notes: Boarding-school campus setting with explicit overnight fee structure. Boarding-school campus setting with explicit overnight fee structure.
-
-## Contact and Enrollment
-Official site: https://smus.ca/camps/overnight/engineering
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Official contact details still need to be captured.
-
-## Sources
-- https://smus.ca/camps/overnight/engineering
-- https://www.smus.ca/camps/overnight/engineering
+SMUS Camps, 3400 Richmond Road, Victoria, BC V8P 4P5. Call +1 250-370-6117 or email camps@smus.ca. [Camp office and registration](https://www.smus.ca/camps/contact).

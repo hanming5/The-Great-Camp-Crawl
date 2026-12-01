@@ -19,51 +19,51 @@ camp_types:
 - residential
 priority_flags:
   college_precollege: false
-  one_week_plus: false
+  one_week_plus: true
 languages_found:
 - en
 source_language_primary: en
 activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 14
+  max_days: 14
 pricing:
   currency: CAD
   amount_min: null
   amount_max: null
-  boarding_included: null
+  boarding_included: true
 ages:
-  min: null
-  max: null
+  min: 13
+  max: 17
 grades:
   min: null
   max: null
 operator:
   name: St. Michaels University School
-  type: university
+  type: independent-school
 website:
-  canonical_url: https://smus.ca/camps/overnight/buildingAI
-  admissions_url: null
-  session_dates_url: https://smus.ca/camps/overnight/buildingAI
+  canonical_url: https://www.smus.ca/news/new-summer-camp-explores-how-artificial-intelligence-really-works
+  admissions_url: https://www.smus.ca/camps/contact
+  session_dates_url: https://www.smus.ca/camps/overnight
   pricing_url: null
 contact:
-  email: null
-  phone: null
+  email: camps@smus.ca
+  phone: +1 250-370-6117
 location:
-  address: null
-  postal_code: null
+  address: 3400 Richmond Road
+  postal_code: V8P 4P5
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
-  confidence: medium
-  last_verified: '2026-04-13'
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://smus.ca/camps/overnight/buildingAI
-  recent_activity_source_url: https://smus.ca/camps/overnight/buildingAI
-  duration_source_url: https://smus.ca/camps/overnight/buildingAI
+  overnight_source_url: https://www.smus.ca/news/new-summer-camp-explores-how-artificial-intelligence-really-works
+  recent_activity_source_url: https://www.smus.ca/camps/overnight
+  duration_source_url: https://www.smus.ca/camps/overnight
   pricing_source_url: null
 tags:
 - canada
@@ -79,54 +79,16 @@ draft_status: draft
 
 # Building Artificial Intelligence Camp at St. Michaels University School
 
-## Quick Take
-SMUS added an overnight AI-focused camp for Summer 2026, broadening the Canadian computing residential set.
+Teens work with Byte Camp at St. Michaels University School to design, train and test machine learning models. SMUS offered both day and overnight participation for ages 13 to 17 in July 2026. Overnight campers lived on campus and joined evening activities. [School announcement](https://www.smus.ca/news/new-summer-camp-explores-how-artificial-intelligence-really-works).
 
-## Verified Facts
-- Operator: St. Michaels University School
-- Venue: St. Michaels University School
-- Location: Victoria, BC
-- Canonical URL: https://smus.ca/camps/overnight/buildingAI
-- Program family: computing, stem, science
-- Known duration signal: 2 weeks likely
-- Recent activity signal: active within the repo's 24-month window heuristic
+## Session dates
 
-## Overnight Evidence
-The camp is listed within the school's overnight camp system and official 2026 brochures place Building Artificial Intelligence among overnight fee listings.
+The 2027 overnight camp directory lists a two-week program. Exact dates and overnight fees for that summer were unconfirmed at the December 1, 2026 review. The school published July 5 to 18 for its 2026 session. [Upcoming camp directory](https://www.smus.ca/camps/overnight) Â· [2026 session announcement](https://www.smus.ca/news/new-summer-camp-explores-how-artificial-intelligence-really-works).
 
-## Recent Activity Evidence
-A school news story dated February 26, 2026 announces the new summer AI camp, and the 2026 brochure lists it in the overnight lineup.
+## 2026 overnight fees
 
-## Program Overview
-SMUS added an overnight AI-focused camp for Summer 2026, broadening the Canadian computing residential set.
+SMUS published a CAD 2,800 overnight fee for Canadian campers and CAD 4,500 for international campers in 2026. Both included a shared room, meals and snacks. The international brochure listed an additional CAD 200 registration fee. [Canadian fees](https://www.smus.ca/sites/default/files/2024-10/SMUS%20Summer%20Overnight%20Camps%20Brochure%20Domestic.pdf#page=8) Â· [International fees](https://www.smus.ca/sites/default/files/2021-12/smus_ext_camps_summer_boarding_brochure.pdf#page=8).
 
-## Ages and Grades
-Exact 2026 age band was not fully extracted in this pass; the camp appears within SMUS overnight summer offerings.
+## Contact and enrollment
 
-## Session Length and Structure
-Duration guess: 2 weeks likely.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: St. Michaels University School.
-
-City/region anchor: Victoria, BC.
-
-Notes: Promising advanced-tech residential record; later pass should pull the full camp detail page. Promising advanced-tech residential record; later pass should pull the full camp detail page.
-
-## Contact and Enrollment
-Official site: https://smus.ca/camps/overnight/buildingAI
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Confirm age band.
-- Confirm exact dates.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
-
-## Sources
-- https://smus.ca/camps/overnight/buildingAI
-- https://www.smus.ca/camps/overnight/buildingAI
+SMUS Camps, 3400 Richmond Road, Victoria, BC V8P 4P5. Call +1 250-370-6117 or email camps@smus.ca. [Camp office and registration](https://www.smus.ca/camps/contact).

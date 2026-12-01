@@ -32,7 +32,7 @@ pricing:
   currency: CAD
   amount_min: null
   amount_max: null
-  boarding_included: null
+  boarding_included: true
 ages:
   min: 13
   max: 17
@@ -41,30 +41,30 @@ grades:
   max: null
 operator:
   name: St. Michaels University School
-  type: university
+  type: independent-school
 website:
-  canonical_url: https://smus.ca/camps/overnight/game-development
-  admissions_url: null
-  session_dates_url: https://smus.ca/camps/overnight/game-development
-  pricing_url: https://smus.ca/camps/overnight/game-development
+  canonical_url: https://www.smus.ca/sites/default/files/2025-02/SMUS%20Camps%20Summer%20Guide.pdf#page=19
+  admissions_url: https://www.smus.ca/camps/contact
+  session_dates_url: https://www.smus.ca/camps/overnight
+  pricing_url: null
 contact:
-  email: null
-  phone: null
+  email: camps@smus.ca
+  phone: +1 250-370-6117
 location:
-  address: null
-  postal_code: null
+  address: 3400 Richmond Road
+  postal_code: V8P 4P5
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
   confidence: high
-  last_verified: '2026-04-13'
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://smus.ca/camps/overnight/game-development
-  recent_activity_source_url: https://smus.ca/camps/overnight/game-development
-  duration_source_url: https://smus.ca/camps/overnight/game-development
-  pricing_source_url: https://smus.ca/camps/overnight/game-development
+  overnight_source_url: https://www.smus.ca/sites/default/files/2024-10/SMUS%20Summer%20Overnight%20Camps%20Brochure%20Domestic.pdf#page=8
+  recent_activity_source_url: https://www.smus.ca/camps/overnight
+  duration_source_url: https://www.smus.ca/camps/overnight
+  pricing_source_url: null
 tags:
 - canada
 - bc
@@ -79,57 +79,16 @@ draft_status: draft
 
 # Video Game Development Camp at St. Michaels University School
 
-## Quick Take
-SMUS offers a two-week overnight video game development camp with boarding-school infrastructure and fixed 2026 pricing.
+At St. Michaels University School in Victoria, teens design game assets, code gameplay and test their work. The school's 2026 program guide lists ages 13 to 17 and an overnight option. [Program guide, page 19](https://www.smus.ca/sites/default/files/2025-02/SMUS%20Camps%20Summer%20Guide.pdf#page=19).
 
-## Verified Facts
-- Operator: St. Michaels University School
-- Venue: St. Michaels University School
-- Location: Victoria, BC
-- Canonical URL: https://smus.ca/camps/overnight/game-development
-- Program family: computing, stem, arts
-- Known duration signal: 2 weeks
-- Recent activity signal: active within the repo's 24-month window heuristic
+## Session dates
 
-## Overnight Evidence
-Official materials list the camp in the overnight section with overnight fees and 2026 schedule information.
+The 2027 overnight camp directory lists a two-week program. Exact dates and overnight fees for that summer were unconfirmed at the December 1, 2026 review. The previous residential session was scheduled for July 5 to 18, 2026. [Upcoming camp directory](https://www.smus.ca/camps/overnight) Â· [2026 domestic brochure](https://www.smus.ca/sites/default/files/2024-10/SMUS%20Summer%20Overnight%20Camps%20Brochure%20Domestic.pdf#page=8).
 
-## Recent Activity Evidence
-Current official page says registration is open for Summer 2026 and lists dates July 5–18, 2026.
+## 2026 overnight fees
 
-## Program Overview
-SMUS offers a two-week overnight video game development camp with boarding-school infrastructure and fixed 2026 pricing.
+For the July 2026 session, SMUS listed CAD 2,800 for Canadian campers and CAD 4,500 for international campers. Both fees included a shared room, meals and snacks. The international brochure listed an additional CAD 200 registration fee. [Canadian fees](https://www.smus.ca/sites/default/files/2024-10/SMUS%20Summer%20Overnight%20Camps%20Brochure%20Domestic.pdf#page=8) Â· [International fees](https://www.smus.ca/sites/default/files/2021-12/smus_ext_camps_summer_boarding_brochure.pdf#page=8).
 
-## Ages and Grades
-Ages 13-17; advanced English level noted on the official page.
+## Contact and enrollment
 
-Derived age range: 13-17.
-
-## Session Length and Structure
-Duration guess: 2 weeks.
-
-Min days: 14; max days: 14.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Current official page lists domestic overnight fee of $2,800 and international overnight fee of $4,500.
-
-## Location and Venue Notes
-Venue anchor: St. Michaels University School.
-
-City/region anchor: Victoria, BC.
-
-Notes: Good computing/game design residential lead. Good computing/game design residential lead.
-
-## Contact and Enrollment
-Official site: https://smus.ca/camps/overnight/game-development
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Official contact details still need to be captured.
-
-## Sources
-- https://smus.ca/camps/overnight/game-development
-- https://www.smus.ca/camps/overnight/game-development
+SMUS Camps, 3400 Richmond Road, Victoria, BC V8P 4P5. Call +1 250-370-6117 or email camps@smus.ca. [Camp office and registration](https://www.smus.ca/camps/contact).

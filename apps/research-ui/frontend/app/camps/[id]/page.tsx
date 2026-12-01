@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Children, useEffect, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -11,6 +11,14 @@ import { useAuth } from "@/lib/auth";
 import { buildContributionPrefillQuery } from "@/lib/contribution-prefill";
 import { cleanText, formatBounds, formatCampPrice, formatDuration, formatLocation, formatTags, formatVerificationDate } from "@/lib/camp-display";
 import styles from "../../camp-record.module.css";
+
+function linkStandaloneSource(children: ReactNode) {
+  return Children.map(children, child => {
+    if (typeof child !== "string") return child;
+    const url = child.trim();
+    return /^https?:\/\/[^\s<>]+$/i.test(url) ? <a href={url}>{url}</a> : child;
+  });
+}
 
 /** Replace literal control characters inside JSON string values with their escape sequences. */
 function sanitizeJsonString(text: string): string {
@@ -434,7 +442,9 @@ function CampRecord({ recordId }: { recordId: string }) {
                 h1: ({ children }) => <h3>{children}</h3>,
                 h2: ({ children }) => <h3>{children}</h3>,
                 h3: ({ children }) => <h4>{children}</h4>,
-              }}>{camp.description_md}</ReactMarkdown>
+                li: ({ children }) => <li>{linkStandaloneSource(children)}</li>,
+                p: ({ children }) => <p>{linkStandaloneSource(children)}</p>,
+              }}>{camp.description_md.replace(/ *:contentReference\[oaicite:\d+\]\{index=\d+\}/g, "")}</ReactMarkdown>
             </div>
           </section>
         )}
