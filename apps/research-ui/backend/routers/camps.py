@@ -35,6 +35,7 @@ def list_camps(
     overnight: Optional[bool] = None,
     q: Optional[str] = None,
     db: Session = Depends(get_db),
+    price_currency: Optional[str] = None,
 ):
     """Paginated list of camps with filtering."""
     # Only surface curated records (draft + candidate); exclude raw crawl candidates
@@ -61,7 +62,12 @@ def list_camps(
         query = query.filter(or_(Camp.grades_max >= grades_min, Camp.grades_max.is_(None)))
     if grades_max is not None:
         query = query.filter(or_(Camp.grades_min <= grades_max, Camp.grades_min.is_(None)))
-    if price_max is not None:
+    if price_max is not None and price_currency:
+        query = query.filter(
+            func.upper(Camp.pricing_currency) == price_currency.upper(),
+            func.coalesce(Camp.pricing_min, Camp.pricing_max) <= price_max,
+        )
+    elif price_max is not None:
         query = query.filter(or_(Camp.pricing_min <= price_max, Camp.pricing_min.is_(None)))
     if overnight is not None:
         query = query.filter(Camp.overnight_confirmed == overnight)
@@ -78,7 +84,7 @@ def list_camps(
 
     total = query.count()
     items = (
-        query.order_by(Camp.name)
+        query.order_by(Camp.name, Camp.id)
         .offset((page - 1) * page_size)
         .limit(page_size)
         .all()

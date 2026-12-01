@@ -97,6 +97,20 @@ def test_health():
     assert health() == {"status": "ok"}
 
 
+def test_budget_filter_respects_currency_and_known_amounts(db):
+    for name, currency, low, high in [
+        ("Free", "USD", 0, 0), ("At limit", "usd", 500, 800),
+        ("Upper bound", "USD", None, 450), ("Too high", "USD", 600, None),
+        ("Unpriced", "USD", None, None), ("Other currency", "CAD", 300, 300),
+    ]:
+        db.add(models.Camp(record_id=name, name=name, draft_status="draft",
+                           source=models.CampSource.discovery_pipeline,
+                           pricing_currency=currency, pricing_min=low, pricing_max=high))
+    db.commit()
+    results = camps_router.list_camps(page=1, page_size=25, db=db, price_max=500, price_currency="USD")
+    assert {camp.name for camp in results.items} == {"Free", "At limit", "Upper bound"}
+
+
 def test_register_and_login(db):
     token = register_user(db, "parent_user_1")
     assert token.access_token

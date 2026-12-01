@@ -476,6 +476,7 @@ export const api = {
       grades_min?: number;
       grades_max?: number;
       price_max?: number;
+      price_currency?: string;
       overnight?: boolean;
       q?: string;
     }): Promise<CampListResponse> {
@@ -491,6 +492,7 @@ export const api = {
       if (params?.grades_min) qs.set("grades_min", String(params.grades_min));
       if (params?.grades_max) qs.set("grades_max", String(params.grades_max));
       if (params?.price_max) qs.set("price_max", String(params.price_max));
+      if (params?.price_currency) qs.set("price_currency", params.price_currency);
       if (params?.overnight !== undefined) qs.set("overnight", String(params.overnight));
       if (params?.q) qs.set("q", params.q);
       const query = qs.toString();
