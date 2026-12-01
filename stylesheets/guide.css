@@ -1,0 +1,61 @@
+:root {
+  --md-primary-fg-color: #214e43;
+  --md-primary-fg-color--dark: #153f36;
+  --md-accent-fg-color: #8e3c19;
+  --md-typeset-a-color: #17604e;
+  --guide-line: #cbd9d1;
+}
+
+.md-typeset h1 {
+  color: #173e36;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.md-typeset h2 { font-weight: 650; letter-spacing: -.025em; }
+.md-typeset a:focus-visible { outline: 3px solid #a9481e; outline-offset: 3px; }
+.md-typeset .guide-intro { font-size: 1.12em; max-width: 58ch; }
+
+.md-typeset .country-links ul,
+.md-typeset .region-links ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .5rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  list-style: none;
+}
+
+.md-typeset .country-links li,
+.md-typeset .region-links li { margin: 0; }
+
+.md-typeset .country-links a,
+.md-typeset .region-links a {
+  display: block;
+  height: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid var(--guide-line);
+  border-radius: .25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.md-typeset .country-links a {
+  padding: 1.15rem .85rem;
+  border-top: .2rem solid #36705b;
+  background: #edf4ef;
+  font-size: 1.15em;
+}
+
+.md-typeset .country-links a:hover,
+.md-typeset .region-links a:hover { background: #dfece4; }
+
+.md-typeset table:not([class]) { font-size: .91em; }
+.md-typeset table:not([class]) th { background: #edf4ef; }
+.md-typeset .record-context {
+  padding: .6rem .75rem;
+  border-left: .16rem solid #36705b;
+  background: #f1f6f2;
+  font-size: .92em;
+}
