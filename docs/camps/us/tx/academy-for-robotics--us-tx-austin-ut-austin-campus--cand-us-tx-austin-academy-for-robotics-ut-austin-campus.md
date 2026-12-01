@@ -16,55 +16,55 @@ program_family:
 - stem
 camp_types:
 - residential
-- robotics
+- overnight
 priority_flags:
   college_precollege: true
   one_week_plus: false
 languages_found:
 - en
 source_language_primary: en
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 6
+  max_days: 6
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 2100
+  amount_max: 2100
+  boarding_included: true
 ages:
   min: null
   max: null
 grades:
-  min: null
-  max: null
+  min: 10
+  max: 12
 operator:
-  name: University of Texas at Austin
+  name: The University of Texas at Austin
   type: university
 website:
-  canonical_url: https://cns.utexas.edu/news/announcements/science-and-stem-camps-ut-austin-summer
-  admissions_url: null
-  session_dates_url: https://cns.utexas.edu/news/announcements/science-and-stem-camps-ut-austin-summer
-  pricing_url: null
+  canonical_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
+  admissions_url: https://apps.ideal-logic.com/utexasparticipant?key=BWKT-5P785_WPG5-2H2G_6fd416595f09
+  session_dates_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
+  pricing_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
 contact:
-  email: null
-  phone: null
+  email: academies@cs.utexas.edu
+  phone: (512) 471-7316
 location:
-  address: null
-  postal_code: null
+  address: Gates-Dell Complex, 2317 Speedway, Austin, TX 78712
+  postal_code: '78712'
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://cns.utexas.edu/news/announcements/science-and-stem-camps-ut-austin-summer
-  recent_activity_source_url: null
-  duration_source_url: null
-  pricing_source_url: null
+  overnight_source_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
+  recent_activity_source_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
+  duration_source_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
+  pricing_source_url: https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics
 tags:
 - us
 - tx
@@ -73,55 +73,23 @@ tags:
 - pre-college
 - residential
 - robotics
+- overnight
+- ut-austin
 draft_status: draft
 ---
 
-# Academy for Robotics at UT Austin Campus
+# UT Austin Academy for Robotics
 
-## Quick Take
-Academy for Robotics is a draft venue dossier for a STEM, pre-college, stem program in Austin, TX.
+High school students use C++ and Linux to build, program and test robots at the University of Texas at Austin. Students of all experience levels can attend.
 
-## Verified Facts
-- Operator: University of Texas at Austin
-- Venue: UT Austin Campus
-- Location: Austin, TX
-- Canonical URL: https://cns.utexas.edu/news/announcements/science-and-stem-camps-ut-austin-summer
-- Program family: STEM, pre-college, stem
+## 2027 residential sessions
 
-## Overnight Evidence
-Students get a taste of university life by staying overnight in campus residence halls.
+Choose July 11 to 16 or July 18 to 23. Each session lasts six days. The $2,100 tuition includes residence-hall housing, meals, instruction and activities. Limited need-based scholarships are available.
 
-## Recent Activity Evidence
-In 2025, two sessions will be held: June 15-20 and June 22-27.
+## Eligibility and registration
 
-## Program Overview
-Academy for Robotics is a draft venue dossier for a STEM, pre-college, stem program in Austin, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: unknown.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: UT Austin Campus.
-
-City/region anchor: Austin, TX.
-
-## Contact and Enrollment
-Official site: https://cns.utexas.edu/news/announcements/science-and-stem-camps-ut-austin-summer
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- The exact session duration still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+Applicants must be entering grades 10 to 12 in fall 2027. UT lists January 31, 2027 as the registration opening date. Contact academies@cs.utexas.edu for academy questions. The Computer Science department phone is (512) 471-7316.
 
 ## Sources
-- https://cns.utexas.edu/news/announcements/science-and-stem-camps-ut-austin-summer
+
+- [UT Austin dates, tuition and registration](https://www.cs.utexas.edu/engage/k-12-outreach/academies/robotics)

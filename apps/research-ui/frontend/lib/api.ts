@@ -211,6 +211,9 @@ export interface CampStats {
   by_region: Record<string, number>;
   regions_by_country?: Record<string, Record<string, number>>;
   by_program_family: Record<string, number>;
+  program_family_counts?: Record<string, number>;
+  program_family_aliases?: Record<string, string>;
+  supports_price_currency?: boolean;
 }
 
 export interface CampModerationPayload {

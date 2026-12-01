@@ -22,52 +22,52 @@ camp_types:
 - overnight
 priority_flags:
   college_precollege: true
-  one_week_plus: true
+  one_week_plus: false
 languages_found:
 - English
 source_language_primary: English
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 5
+  max_days: 5
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 625
+  amount_max: 625
+  boarding_included: true
 ages:
   min: null
   max: null
 grades:
-  min: null
-  max: null
+  min: 9
+  max: 12
 operator:
   name: University of North Texas
   type: university
 website:
   canonical_url: https://music.unt.edu/camps/marching-percussion-camp.html
-  admissions_url: null
+  admissions_url: https://app.getacceptd.com/untmusicworkshops
   session_dates_url: https://music.unt.edu/camps/marching-percussion-camp.html
-  pricing_url: null
+  pricing_url: https://music.unt.edu/camps/marching-percussion-camp.html
 contact:
-  email: null
-  phone: null
+  email: music.camps@unt.edu
+  phone: (940) 369-6541
 location:
-  address: null
-  postal_code: null
+  address: 1155 Union Circle
+  postal_code: 76203-5017
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
   overnight_source_url: https://music.unt.edu/camps/marching-percussion-camp.html
-  recent_activity_source_url: null
-  duration_source_url: null
-  pricing_source_url: null
+  recent_activity_source_url: https://music.unt.edu/camps/marching-percussion-camp.html
+  duration_source_url: https://music.unt.edu/camps/marching-percussion-camp.html
+  pricing_source_url: https://music.unt.edu/camps/marching-percussion-camp.html
 tags:
 - us
 - tx
@@ -81,54 +81,18 @@ tags:
 draft_status: draft
 ---
 
-# UNT Marching Percussion Camp at UNT Campus
+# UNT Marching Percussion Camp
 
-## Quick Take
-UNT Marching Percussion Camp is a draft venue dossier for a Arts, Music, Percussion program in Denton, TX.
+Students entering grades 9 to 12 develop marching percussion skills in sectionals and ensembles on the University of North Texas campus in Denton. The camp ends with a performance.
 
-## Verified Facts
-- Operator: University of North Texas
-- Venue: UNT Campus
-- Location: Denton, TX
-- Canonical URL: https://music.unt.edu/camps/marching-percussion-camp.html
-- Program family: Arts, Music, Percussion, Pre-college, arts, music
+## 2026 residential session
 
-## Overnight Evidence
-Overnight camper option with Housing and meals.
+May 31 to June 4, five days. The $625 overnight rate included residence-hall housing, tuition, meals, parking and a T-shirt. The commuter rate was $520. An optional night after the performance cost $100.
 
-## Recent Activity Evidence
-May 31 - June 4, 2026.
+## What to bring
 
-## Program Overview
-UNT Marching Percussion Camp is a draft venue dossier for a Arts, Music, Percussion program in Denton, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: unknown.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: UNT Campus.
-
-City/region anchor: Denton, TX.
-
-## Contact and Enrollment
-Official site: https://music.unt.edu/camps/marching-percussion-camp.html
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- The exact session duration still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+UNT encouraged campers to bring their own drum, carrier, stand and sticks. A limited number of instruments were available to rent for $75. Contact music.camps@unt.edu or (940) 369-6541 for the next session.
 
 ## Sources
-- https://music.unt.edu/camps/marching-percussion-camp.html
+
+- [UNT dates, eligibility, costs and equipment](https://music.unt.edu/camps/marching-percussion-camp.html)

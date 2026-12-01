@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from datetime import datetime, timezone
 from typing import List, Optional
 
@@ -17,6 +19,44 @@ from schemas import CampEnrichmentUpdate, CampListOut, CampModerationUpdate, Cam
 
 router = APIRouter(prefix="/api/camps", tags=["camps"])
 _SHOW_STATUSES = ("draft", "candidate")
+
+# Preserve distinct subjects. These are spellings of the same catalog family.
+_FAMILY_ALIASES = {
+    "precollege": "pre-college", "college-precollege": "pre-college", "college-pre-college": "pre-college",
+    "arts-camps": "arts", "specialty-camp": "specialty", "specialty-camps": "specialty",
+    "traditional-camp": "traditional", "traditional-overnight-camp": "traditional-overnight-camps",
+    "academic-and-stem-camps": "academic-stem",
+}
+
+
+def _facet_key(value: str, family: bool) -> str:
+    key = re.sub(r"[\s_-]+", "-", value.strip().lower()).strip("-")
+    return _FAMILY_ALIASES.get(key, key) if family else key
+
+
+def _stored_tags(raw: str) -> list[str]:
+    try:
+        tags = json.loads(raw)
+    except (ValueError, TypeError):
+        return []
+    if isinstance(tags, str):
+        tags = [tags]
+    if not isinstance(tags, list):
+        return []
+    return [tag for tag in tags if isinstance(tag, str) and tag.strip()]
+
+
+def _filter_tag(query, column, value: str, *, family: bool):
+    # JSON arrays are stored as text, including older malformed rows. Group by
+    # stored representation so SQLite and PostgreSQL apply identical membership rules.
+    if value.startswith('"'):
+        quoted = _stored_tags(value)
+        if quoted:
+            value = quoted[0]
+    key = _facet_key(value, family)
+    stored = query.with_entities(column).filter(column.is_not(None)).distinct()
+    matches = [raw for (raw,) in stored if any(_facet_key(tag, family) == key for tag in _stored_tags(raw))]
+    return query.filter(column.in_(matches))
 
 
 @router.get("", response_model=CampListOut)
@@ -51,9 +91,9 @@ def list_camps(
     if region:
         query = query.filter(Camp.region == region.upper())
     if program_family:
-        query = query.filter(Camp.program_family.contains(program_family))
+        query = _filter_tag(query, Camp.program_family, program_family, family=True)
     if camp_type:
-        query = query.filter(Camp.camp_types.contains(camp_type))
+        query = _filter_tag(query, Camp.camp_types, camp_type, family=False)
     if ages_min is not None:
         query = query.filter(or_(Camp.ages_max >= ages_min, Camp.ages_max.is_(None)))
     if ages_max is not None:
@@ -125,23 +165,30 @@ def camp_stats(db: Session = Depends(get_db)):
     for country, region, count in region_rows:
         country_bucket = regions_by_country.setdefault(country, {})
         country_bucket[region] = count
-    # program_family is a JSON array stored as text, so we count per camp
-    pf_counts: dict[str, int] = {}
-    rows = base.filter(Camp.program_family.isnot(None)).with_entities(Camp.program_family).all()
-    for (pf_raw,) in rows:
-        try:
-            families = json.loads(pf_raw) if pf_raw else []
-        except (json.JSONDecodeError, TypeError):
-            families = []
-        for f in families:
-            pf_counts[f] = pf_counts.get(f, 0) + 1
+    raw_counts: Counter[str] = Counter()
+    family_counts: Counter[str] = Counter()
+    rows = (
+        base.filter(Camp.program_family.is_not(None))
+        .with_entities(Camp.program_family, func.count(Camp.id))
+        .group_by(Camp.program_family)
+    )
+    for raw, count in rows:
+        tags = set(_stored_tags(raw))
+        for tag in tags:
+            raw_counts[tag] += count
+        for key in {_facet_key(tag, family=True) for tag in tags}:
+            if key:
+                family_counts[key] += count
 
     return CampStatsOut(
         total=total,
         by_country=by_country,
         by_region=by_region,
         regions_by_country=regions_by_country,
-        by_program_family=pf_counts,
+        by_program_family=dict(raw_counts),
+        program_family_counts=dict(family_counts),
+        program_family_aliases=_FAMILY_ALIASES,
+        supports_price_currency=True,
     )
 
 

@@ -90,7 +90,7 @@
 .factGrid dt { font-size: .88rem; font-weight: 600; }
 .factGrid dd { margin: .3rem 0 0; font-size: 1.1rem; font-weight: 700; }
 .factGrid .unknown { font-weight: 500; }
-.bodyGrid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); gap: 1.1rem; }
+.bodyGrid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr); grid-template-rows: max-content 1fr; gap: 1.1rem; }
 .bodyGrid > .panel { align-self: start; }
 .bodyGrid > aside { grid-column: 2; grid-row: 1 / span 2; }
 .column { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
@@ -160,6 +160,7 @@
 }
 .toggle input { width: 1rem; height: 1rem; accent-color: #20583c; }
 .tableFrame { width: 100%; overflow-x: auto; border: 1px solid #c5d2c5; border-radius: .85rem; }
+.scrollHint { display: none; }
 .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95rem; line-height: 1.45; }
 .table :is(th, td) { padding: .85rem 1rem; text-align: left; vertical-align: top; }
 .table thead th { background: #254d35; color: white; font-weight: 650; }
@@ -173,13 +174,16 @@
 .table tbody :is(td, th) { border-bottom: 1px solid #e0e6dd; }
 .table tbody tr:last-child > * { border-bottom: none; }
 @media (max-width: 48rem) {
-  .bodyGrid { grid-template-columns: 1fr; }
+  .bodyGrid { grid-template-columns: 1fr; grid-template-rows: auto; }
   .bodyGrid > aside { grid-column: auto; grid-row: auto; }
   .factGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .factGrid > div:nth-child(3) { border-left: 0; }
   .factGrid > div:nth-child(n + 3) { border-top: 1px solid #c7d7c9; }
   .table th:not(:first-child), .table td { min-width: 11rem; }
   .table :is(th, td) { padding: .7rem .75rem; }
+}
+@media (max-width: 32rem) {
+  .scrollHint { display: block; margin: -.35rem 0 -.7rem; color: var(--secondary); font-size: .875rem; }
 }
 .planner { position: relative; }
 .planPicker {

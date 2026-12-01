@@ -362,7 +362,7 @@ function CampRecord({ recordId }: { recordId: string }) {
         <h1 className={styles.title}>{camp.display_name || camp.name}</h1>
         <p className={styles.subtitle}>{formatLocation(camp) || "Location unlisted"}</p>
         <div className={styles.headerActions}>
-          {camp.website_url && <a href={camp.website_url} className={styles.button}>Visit program website</a>}
+          {camp.website_url && <a href={camp.website_url} className={styles.button}>Visit website</a>}
           {user && <>
             <AddToPlanButton campId={camp.id} onAdded={() => setPlanRevision(n => n + 1)} />
             <FavoriteButton campId={camp.id} />

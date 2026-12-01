@@ -13,18 +13,28 @@ Run before `mkdocs build` or `mkdocs gh-deploy`.
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 import shutil
 from collections import defaultdict
+from html import escape
 from pathlib import Path
 
 import yaml  # PyYAML
+from lib.common import parse_frontmatter_document
 
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+# Some dossier names push the full checkout path past Windows' legacy 260-character limit.
+if os.name == "nt" and not str(REPO_ROOT).startswith("\\\\?\\"):
+    root = str(REPO_ROOT)
+    if root.startswith("\\\\"):
+        root = "UNC\\" + root[2:]
+    REPO_ROOT = Path("\\\\?\\" + root)
 CAMPS_ROOT = REPO_ROOT / "camps"
 DOCS_ROOT = REPO_ROOT / "docs"
 DOCS_CAMPS_ROOT = DOCS_ROOT / "camps"
@@ -34,118 +44,17 @@ MKDOCS_YML = REPO_ROOT / "mkdocs.yml"
 # Display-name maps
 # ---------------------------------------------------------------------------
 
-US_STATES: dict[str, str] = {
-    "ak": "Alaska",
-    "al": "Alabama",
-    "ar": "Arkansas",
-    "az": "Arizona",
-    "ca": "California",
-    "co": "Colorado",
-    "ct": "Connecticut",
-    "dc": "District of Columbia",
-    "de": "Delaware",
-    "fl": "Florida",
-    "ga": "Georgia",
-    "hi": "Hawaii",
-    "ia": "Iowa",
-    "id": "Idaho",
-    "il": "Illinois",
-    "in": "Indiana",
-    "ks": "Kansas",
-    "ky": "Kentucky",
-    "la": "Louisiana",
-    "ma": "Massachusetts",
-    "md": "Maryland",
-    "me": "Maine",
-    "mi": "Michigan",
-    "mn": "Minnesota",
-    "mo": "Missouri",
-    "ms": "Mississippi",
-    "nc": "North Carolina",
-    "nd": "North Dakota",
-    "ne": "Nebraska",
-    "nh": "New Hampshire",
-    "nj": "New Jersey",
-    "nm": "New Mexico",
-    "nv": "Nevada",
-    "ny": "New York",
-    "oh": "Ohio",
-    "ok": "Oklahoma",
-    "or": "Oregon",
-    "pa": "Pennsylvania",
-    "ri": "Rhode Island",
-    "sc": "South Carolina",
-    "sd": "South Dakota",
-    "tn": "Tennessee",
-    "tx": "Texas",
-    "ut": "Utah",
-    "va": "Virginia",
-    "vt": "Vermont",
-    "wa": "Washington",
-    "wi": "Wisconsin",
-    "wv": "West Virginia",
-    "wy": "Wyoming",
-}
-
-CANADA_PROVINCES: dict[str, str] = {
-    "ab": "Alberta",
-    "bc": "British Columbia",
-    "mb": "Manitoba",
-    "nb": "New Brunswick",
-    "nl": "Newfoundland and Labrador",
-    "ns": "Nova Scotia",
-    "on": "Ontario",
-    "pe": "Prince Edward Island",
-    "qc": "Quebec",
-    "sk": "Saskatchewan",
-}
-
-MEXICO_STATES: dict[str, str] = {
-    "ags": "Aguascalientes",
-    "bc": "Baja California",
-    "bcs": "Baja California Sur",
-    "camp": "Campeche",
-    "chis": "Chiapas",
-    "chih": "Chihuahua",
-    "coah": "Coahuila",
-    "col": "Colima",
-    "cdmx": "Mexico City",
-    "dgo": "Durango",
-    "gto": "Guanajuato",
-    "gro": "Guerrero",
-    "hgo": "Hidalgo",
-    "jal": "Jalisco",
-    "mex": "State of Mexico",
-    "mich": "Michoacán",
-    "mor": "Morelos",
-    "nay": "Nayarit",
-    "nl": "Nuevo León",
-    "oax": "Oaxaca",
-    "pue": "Puebla",
-    "qro": "Querétaro",
-    "qroo": "Quintana Roo",
-    "slp": "San Luis Potosí",
-    "sin": "Sinaloa",
-    "son": "Sonora",
-    "tab": "Tabasco",
-    "tamps": "Tamaulipas",
-    "tlax": "Tlaxcala",
-    "ver": "Veracruz",
-    "yuc": "Yucatán",
-    "zac": "Zacatecas",
-}
-
 COUNTRY_LABELS = {"us": "United States", "canada": "Canada", "mexico": "Mexico"}
+COUNTRY_CODES = {"us": "US", "canada": "CA", "mexico": "MX"}
+REGION_NAMES = json.loads(
+    (REPO_ROOT / "apps/research-ui/frontend/lib/regions.json").read_text(encoding="utf-8")
+)
 
 
 def region_display_name(country: str, region: str) -> str:
-    if country == "us":
-        return US_STATES.get(region, region.upper())
-    if country == "canada":
-        return CANADA_PROVINCES.get(region, region.upper())
-    if country == "mexico":
-        return MEXICO_STATES.get(region, region.upper())
-    return region.upper()
+    country_code = COUNTRY_CODES.get(country.lower(), country.upper())
+    region_code = region.upper()
+    return REGION_NAMES.get(country_code, {}).get(region_code, region_code)
 
 
 def titleize_slug(value: str) -> str:
@@ -157,16 +66,16 @@ def titleize_slug(value: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def main() -> int:
+def main(*, indexes_only: bool = False) -> int:
     # ---- Step 0: Clean previously generated camp pages from docs/ ----------
     # Remove individual dossier subdirectories and regional index files so
     # stale entries (regions with no current dossiers) don't cause broken links.
     for country_dir in (DOCS_CAMPS_ROOT / "us", DOCS_CAMPS_ROOT / "canada", DOCS_CAMPS_ROOT / "mexico"):
-        if country_dir.exists():
+        if not indexes_only and country_dir.exists():
             for child in country_dir.iterdir():
                 if child.is_dir():
                     shutil.rmtree(child)
-                elif child.suffix == ".md":
+                elif child.suffix == ".md" and child.name.lower() != "readme.md":
                     child.unlink()
 
     # ---- Step 1: Discover all camp dossiers --------------------------------
@@ -174,6 +83,8 @@ def main() -> int:
     grouped: dict[tuple[str, str], list[Path]] = defaultdict(list)
 
     for src in sorted(CAMPS_ROOT.rglob("*.md")):
+        if src.name.lower() == "readme.md" or src.name.startswith("sample-"):
+            continue
         parts = src.relative_to(CAMPS_ROOT).parts
         if len(parts) < 3:
             continue
@@ -186,22 +97,34 @@ def main() -> int:
         dest_dir = DOCS_CAMPS_ROOT / country / region
         dest_dir.mkdir(parents=True, exist_ok=True)
 
+        display = region_display_name(country, region)
+        country_name = COUNTRY_LABELS.get(country, country.title())
+        country_anchor = country_name.lower().replace(" ", "-")
         lines = [
-            f"# {COUNTRY_LABELS.get(country, country.title())} / {region_display_name(country, region)}",
+            f"# Programs in {display}",
             "",
-            "## Venue records",
+            f"[All regions in {country_name}](../index.md#{country_anchor})",
             "",
+            "| Program | City or area |",
+            "| --- | --- |",
         ]
 
-        for src in sorted(src_files):
-            dest = dest_dir / src.name
-            shutil.copy2(src, dest)
+        rows = []
+        for src in src_files:
+            if not indexes_only:
+                shutil.copy2(src, dest_dir / src.name)
+            # A metadata-only dossier can end at the closing delimiter.
+            metadata, _ = parse_frontmatter_document(src.read_text(encoding="utf-8-sig") + "\n")
+            name = metadata.get("name") or titleize_slug(src.stem.split("--")[0])
+            city = metadata.get("city") or "Unconfirmed"
+            pending = metadata.get("draft_status") in {"candidate", "candidate_pending"}
+            rows.append((name, city, src.name, pending))
 
-            label = titleize_slug(src.stem.split("--")[0])
-            # Relative link from the index page (docs/camps/<country>/<region>.md)
-            # to the individual file (docs/camps/<country>/<region>/<slug>.md)
-            rel = Path(region) / src.name
-            lines.append(f"- [{label}]({rel.as_posix()})")
+        for name, city, filename, pending in sorted(rows, key=lambda row: (row[0].casefold(), row[1].casefold())):
+            label = escape(name, quote=False).replace("|", "&#124;").replace("[", "&#91;").replace("]", "&#93;")
+            city_text = escape(city, quote=False).replace("|", "&#124;")
+            status = " (candidate awaiting review)" if pending else ""
+            lines.append(f"| [{label}]({region}/{filename}){status} | {city_text} |")
 
         index_path = DOCS_CAMPS_ROOT / country / f"{region}.md"
         index_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -210,26 +133,35 @@ def main() -> int:
     # ---- Step 3: Regenerate docs/camps/index.md ----------------------------
 
     root_lines = [
-        "# Venue Records",
+        "# Browse programs by region",
         "",
-        "Browsable camp and program dossiers by region.",
+        "Choose a state or province to read its published research records. The counts include drafts with open questions.",
         "",
     ]
     for country_key in ("us", "canada", "mexico"):
         country_label = COUNTRY_LABELS[country_key]
         regions = sorted(
-            region for (c, _) in grouped if c == country_key
-            for region in [_]
+            (region for c, region in grouped if c == country_key),
+            key=lambda region: region_display_name(country_key, region),
         )
         if not regions:
             continue
-        root_lines += [f"## {country_label}", ""]
+        root_lines += [f"## {country_label}", "", '<div class="region-links" markdown>', ""]
         for region in regions:
             display = region_display_name(country_key, region)
-            root_lines.append(f"- [{display}]({country_key}/{region}.md)")
-        root_lines.append("")
+            count = len(grouped[(country_key, region)])
+            unit = "record" if count == 1 else "records"
+            root_lines.append(f"- [{display} · {count} {unit}]({country_key}/{region}.md)")
+        root_lines += ["", "</div>", ""]
 
     (DOCS_CAMPS_ROOT / "index.md").write_text("\n".join(root_lines), encoding="utf-8")
+
+    if indexes_only:
+        return 0
+
+    assets = DOCS_ROOT / "assets"
+    assets.mkdir(exist_ok=True)
+    shutil.copy2(REPO_ROOT / "assets/logo.svg", assets / "logo.svg")
 
     # ---- Step 4: Build the nav section -------------------------------------
 
@@ -241,7 +173,8 @@ def main() -> int:
 
     for country_key, country_label in COUNTRY_LABELS.items():
         regions = sorted(
-            region for (c, region) in grouped if c == country_key
+            (region for (c, region) in grouped if c == country_key),
+            key=lambda region: region_display_name(country_key, region),
         )
         if not regions:
             continue
@@ -282,14 +215,14 @@ def main() -> int:
     new_nav = []
     replaced = False
     for entry in cleaned_nav:
-        if isinstance(entry, dict) and "Venue Records" in entry:
-            new_nav.append({"Venue Records": venue_nav})
+        if isinstance(entry, dict) and ("Browse programs" in entry or "Venue Records" in entry):
+            new_nav.append({"Browse programs": venue_nav})
             replaced = True
         else:
             new_nav.append(entry)
 
     if not replaced:
-        new_nav.append({"Venue Records": venue_nav})
+        new_nav.append({"Browse programs": venue_nav})
 
     config["nav"] = new_nav
 

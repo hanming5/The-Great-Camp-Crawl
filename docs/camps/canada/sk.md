@@ -1,5 +1,7 @@
-# Canada / Saskatchewan
+# Programs in Saskatchewan
 
-## Venue records
+[All regions in Canada](../index.md#canada)
 
-- [Lcbi Summer Overnight Camps](sk/lcbi-summer-overnight-camps--ca-sk-outlook-lcbi-high-school--lcbi-summer-camps-outlook-sk.md)
+| Program | City or area |
+| --- | --- |
+| [LCBI Summer Overnight Camps](sk/lcbi-summer-overnight-camps--ca-sk-outlook-lcbi-high-school--lcbi-summer-camps-outlook-sk.md) | Outlook |

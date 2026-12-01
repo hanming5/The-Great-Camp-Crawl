@@ -1,6 +1,8 @@
-# United States / Hawaii
+# Programs in Hawaii
 
-## Venue records
+[All regions in United States](../index.md#united-states)
 
-- [Camp Mokule Ia](hi/camp-mokule-ia--us-hi-waialua-camp-mokule-ia--cand-us-hi-waialua-camp-mokule-ia-camp-mokule-ia.md)
-- [Ymca Camp Erdman](hi/ymca-camp-erdman--us-hi-waialua-camp-erdman--cand-us-hi-waialua-ymca-camp-erdman-camp-erdman.md)
+| Program | City or area |
+| --- | --- |
+| [Camp Mokule'ia](hi/camp-mokule-ia--us-hi-waialua-camp-mokule-ia--cand-us-hi-waialua-camp-mokule-ia-camp-mokule-ia.md) | Waialua |
+| [YMCA Camp Erdman](hi/ymca-camp-erdman--us-hi-waialua-camp-erdman--cand-us-hi-waialua-ymca-camp-erdman-camp-erdman.md) | Waialua |

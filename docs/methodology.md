@@ -1,38 +1,17 @@
-# Methodology
+# How programs qualify
 
-The Great Camp Crawl is a **breadth-first research system**.
+A final record identifies a distinct named youth or family program at a specific session venue. Several programs can share a campus. An operator that runs the same program at multiple venues needs location-specific evidence for each listing.
 
-## Stages
+## Evidence for inclusion
 
-### 1. Discovery
-Use country, region, specialty, directory, and language-specific discovery agents to surface candidate programs.
+- **An overnight stay.** An official program description, registration page or session guide must describe residential participation or an overnight option.
+- **A session location.** The research must identify where participants stay. An administrative office address alone is insufficient.
+- **Recent activity.** At least one source must document program activity within the past 24 months.
 
-### 2. Validation
-Confirm that each candidate is:
-- overnight or residential
-- tied to a real physical venue
-- active within the last 24 months
+## From candidate to record
 
-### 3. Enrichment
-Fill in pricing, duration, ages, grades, language, contact details, operator identity, and taxonomy.
+Researchers compare new leads with the production catalog, triage candidates, then check the three inclusion criteria. If evidence is incomplete, a candidate can stay open for follow-up. The published collection includes research drafts, and each dossier identifies available sources and open questions.
 
-### 4. Rendering
-Write one final Markdown dossier per venue.
+After validation, researchers look for the operator’s published dates, fees, ages, grades, contact details and language of instruction. Sources in English, French and Spanish are retained so readers can check the operator’s wording. Fees and eligibility can vary by session and year.
 
-## Discovery posture
-
-This project prefers over-inclusion at the **candidate** stage and stricter filtering at the **final dossier** stage.
-
-## Language posture
-
-Discovery should preserve English, Spanish, and French source material when relevant. Filtering to English-only can happen later.
-
-## Auditability
-
-Raw evidence pages and discovery notes are intentionally retained so records can be re-checked year to year.
-
-## Current focus
-
-- college-run pre-college residential programs
-- programs lasting one week or longer
-- records suitable for later filtering around one child’s needs
+[See the program types in scope](scope.md)

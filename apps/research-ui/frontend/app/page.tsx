@@ -40,7 +40,7 @@ export default function Home() {
           <p>Explore youth programs across the United States, Canada, and Mexico. Check ages, costs, and overnight details as you go.</p>
           <Form action="/camps" role="search" className="guide-search">
             <label htmlFor="home-search" className="sr-only">Search by camp name, city, or operator</label>
-            <input id="home-search" name="q" type="search" placeholder="Camp name, city, or operator" />
+            <input id="home-search" name="q" type="search" placeholder="Name, city, or operator" />
             <button type="submit">Search</button>
           </Form>
           <Link href="/camps" className="guide-link">Browse the full catalog</Link>

@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState, startTransition, type FormEvent } from "react";
 import Link from "next/link";
+import regionNames from "@/lib/regions.json";
 import { cleanText, formatBounds, formatCampPrice, formatDuration, formatLocation, formatTags } from "@/lib/camp-display";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth";
@@ -17,6 +18,13 @@ import {
 } from "@/lib/api";
 
 const PAGE_SIZE = 25;
+const regionsByCode: Record<string, Record<string, string>> = regionNames;
+
+function regionLabel(code: string, country: string) {
+  if (country) return regionsByCode[country]?.[code] ?? code;
+  const names = Object.values(regionsByCode).flatMap(regions => regions[code] ? [regions[code]] : []);
+  return names.length ? names.join(" / ") : code;
+}
 
 const COUNTRY_LABELS: Record<string, string> = {
   US: "United States",
@@ -34,8 +42,11 @@ const FACET_LABEL_OVERRIDES: Record<string, string> = {
   steam: "STEAM",
   stem: "STEM",
   ymca: "YMCA",
+  "pre college": "Pre-College",
+  precollege: "Pre-College",
+  "college precollege": "Pre-College",
   "college pre college": "Pre-College",
-  "faith based camps and retreats": "Faith-Based Retreats",
+  "faith based camps and retreats": "Faith-Based Camps and Retreats",
   "research program": "Research Program",
   "residential academic": "Residential Academic",
   "traditional overnight camps": "Traditional Overnight Camps",
@@ -119,6 +130,8 @@ function CampCatalogInner() {
   const resultsRef = useRef<HTMLHeadingElement>(null);
   const [showFilters, setShowFilters] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  // undefined while loading, null if facets could not be fetched.
+  const [stats, setStats] = useState<CampStats | null>();
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const addToPlanId = searchParams.get("addToPlan");
@@ -128,16 +141,23 @@ function CampCatalogInner() {
   const search = searchParams.get("q") ?? "";
   const country = (searchParams.get("country") ?? "").toUpperCase();
   const region = (searchParams.get("region") ?? "").toUpperCase();
-  const programFamily = searchParams.get("program_family") ?? "";
-  const priceMax = parsePositiveInt(searchParams.get("price_max"));
+  const requestedFamily = searchParams.get("program_family") ?? "";
+  const familyKey = normalizeFacetValue(requestedFamily).replace(/ /g, "-");
+  const hasFamilyCounts = stats?.program_family_counts != null;
+  const programFamily = hasFamilyCounts ? (stats?.program_family_aliases?.[familyKey] ?? familyKey) : requestedFamily;
+  // Older servers search the serialized JSON with LIKE. Include the string delimiters to match whole tags.
+  const familyQuery = !programFamily ? undefined : hasFamilyCounts ? programFamily : JSON.stringify(programFamily);
+  const requestedPriceMax = parsePositiveInt(searchParams.get("price_max"));
+  const supportsBudget = stats?.supports_price_currency === true;
+  const priceMax = supportsBudget ? requestedPriceMax : null;
+  const waitingForStats = stats === undefined && Boolean(requestedFamily || requestedPriceMax);
   const selectedCurrency = searchParams.get("currency");
   const currency = CURRENCIES.includes(selectedCurrency ?? "") ? selectedCurrency! : country === "CA" ? "CAD" : country === "MX" ? "MXN" : "USD";
-  const budgetLabel = priceMax == null ? "" : `Up to ${formatCount(priceMax)} ${currency}`;
+  const budgetLabel = requestedPriceMax == null ? "" : `Up to ${formatCount(requestedPriceMax)} ${currency}`;
   const overnightOnly = searchParams.get("overnight") === "1";
   const ageMatchEnabled = searchParams.get("age_match") !== "0";
 
   const [data, setData] = useState<CampListResponse | null>(null);
-  const [stats, setStats] = useState<CampStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadedPlanState, setLoadedPlanState] = useState<{
     planId: number | null;
@@ -282,6 +302,7 @@ function CampCatalogInner() {
 
     async function loadCamps() {
       setLoading(true);
+      if (waitingForStats) return;
       try {
         const applyPlanMatch =
           Boolean(planContext) &&
@@ -294,7 +315,7 @@ function CampCatalogInner() {
           q: search || undefined,
           country: country || undefined,
           region: region || undefined,
-          program_family: programFamily || undefined,
+          program_family: familyQuery,
           price_max: priceMax ?? undefined,
           price_currency: priceMax ? currency : undefined,
           overnight: overnightOnly ? true : undefined,
@@ -324,10 +345,10 @@ function CampCatalogInner() {
     return () => {
       cancelled = true;
     };
-  }, [ageMatchEnabled, country, currency, overnightOnly, page, planContext, priceMax, programFamily, region, retryCount, search]);
+  }, [ageMatchEnabled, country, currency, familyQuery, overnightOnly, page, planContext, priceMax, region, retryCount, search, waitingForStats]);
 
   useEffect(() => {
-    api.camps.stats().then(setStats).catch(console.error);
+    api.camps.stats().then(setStats).catch(() => setStats(null));
   }, []);
 
   useEffect(() => {
@@ -405,13 +426,26 @@ function CampCatalogInner() {
   const usingGlobalRegions = Boolean(country && stats && !countryRegions);
   const regionSource = (country && countryRegions ? countryRegions[country] : stats?.by_region) ?? {};
 
-  const regionEntries = Object.entries(regionSource).sort((a, b) => a[0].localeCompare(b[0]));
+  const regionEntries = Object.entries(regionSource)
+    .filter(([code]) => !usingGlobalRegions || !regionsByCode[country] || code in regionsByCode[country])
+    .sort(([a], [b]) => regionLabel(a, country).localeCompare(regionLabel(b, country)));
 
   const allFamilyEntries = stats
-    ? Object.entries(stats.by_program_family)
+    ? Object.entries(stats.program_family_counts ?? stats.by_program_family)
         .filter(([value, count]) => count > 0 && normalizeFacetValue(value) !== "unknown")
         .sort((a, b) => b[1] - a[1] || humanizeFacet(a[0]).localeCompare(humanizeFacet(b[0])))
     : [];
+  const legacyLabelCounts = new Map<string, number>();
+  if (!hasFamilyCounts) {
+    for (const [value] of allFamilyEntries) {
+      const label = humanizeFacet(value);
+      legacyLabelCounts.set(label, (legacyLabelCounts.get(label) ?? 0) + 1);
+    }
+  }
+  function familyLabel(value: string) {
+    const label = humanizeFacet(value);
+    return (legacyLabelCounts.get(label) ?? 0) > 1 ? `${label} (${value})` : label;
+  }
 
   const activeFilters: Array<{ label: string; clear: Record<string, string | null> }> = [];
   if (search) {
@@ -428,13 +462,13 @@ function CampCatalogInner() {
   }
   if (region) {
     activeFilters.push({
-      label: `Region: ${region}`,
+      label: regionLabel(region, country),
       clear: { region: null, page: null },
     });
   }
   if (programFamily) {
     activeFilters.push({
-      label: humanizeFacet(programFamily),
+      label: familyLabel(programFamily),
       clear: { program_family: null, page: null },
     });
   }
@@ -455,7 +489,7 @@ function CampCatalogInner() {
     <div className="catalog-page">
       <header className="catalog-heading">
         <h1>Camp catalog</h1>
-        <p>Find a program by location, interest, or cost. Use the overnight filter to see records with confirmed stays.</p>
+        <p>Find a program by location or interest. Use the overnight filter to see records with confirmed stays.</p>
       </header>
 
       {addToPlanId && planState === "ready" && planContext && (
@@ -534,7 +568,7 @@ function CampCatalogInner() {
           </button>
           <div id="catalog-filters" className={`filter-fields ${showFilters ? "is-open" : ""}`}>
             <label>Country
-              <select value={country} onChange={e => updateQuery({ country: e.target.value || null, region: null, page: null, currency: priceMax ? currency : null })}>
+              <select value={country} onChange={e => updateQuery({ country: e.target.value || null, region: null, page: null, currency: requestedPriceMax ? currency : null })}>
                 <option value="">All countries</option>
                 {country && !COUNTRY_LABELS[country] && <option value={country}>{country}</option>}
                 {countryEntries.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
@@ -543,18 +577,18 @@ function CampCatalogInner() {
             <label>State or province
               <select value={region} onChange={e => updateQuery({ region: e.target.value || null, page: null })}>
                 <option value="">All regions</option>
-                {region && !(region in regionSource) && <option>{region}</option>}
-                {regionEntries.map(([value, count]) => <option key={value} value={value}>{usingGlobalRegions ? value : `${value} (${count})`}</option>)}
+                {region && !regionEntries.some(([value]) => value === region) && <option value={region}>{regionLabel(region, country)}</option>}
+                {regionEntries.map(([value, count]) => <option key={value} value={value}>{regionLabel(value, country)}{usingGlobalRegions ? "" : ` (${count})`}</option>)}
               </select>
             </label>
             <label>Program type
               <select value={programFamily} onChange={e => updateQuery({ program_family: e.target.value || null, page: null })}>
                 <option value="">All program types</option>
                 {programFamily && !allFamilyEntries.some(([v]) => v === programFamily) && <option value={programFamily}>{humanizeFacet(programFamily)}</option>}
-                {allFamilyEntries.map(([v, count]) => <option key={v} value={v}>{humanizeFacet(v)} ({count})</option>)}
+                {allFamilyEntries.map(([v, count]) => <option key={v} value={v}>{familyLabel(v)}{hasFamilyCounts ? ` (${formatCount(count)})` : ""}</option>)}
               </select>
             </label>
-            <label>Maximum listed cost
+            {supportsBudget && <label>Maximum listed cost
               <select value={priceMax ? `${currency}:${priceMax}` : ""} onChange={e => {
                 const [unit, limit] = e.target.value.split(":");
                 updateQuery({ currency: unit || null, price_max: limit || null, page: null });
@@ -563,16 +597,20 @@ function CampCatalogInner() {
                 {priceMax && !PRICE_LIMITS.includes(priceMax) && <option value={`${currency}:${priceMax}`}>{budgetLabel}</option>}
                 {CURRENCIES.map(unit => <optgroup key={unit} label={unit}>{PRICE_LIMITS.map(limit => <option key={limit} value={`${unit}:${limit}`}>{formatCount(limit)} {unit}</option>)}</optgroup>)}
               </select>
-            </label>
+            </label>}
             <label className="filter-checkbox"><input type="checkbox" checked={overnightOnly} onChange={e => updateQuery({ overnight: e.target.checked ? "1" : null, page: null })} />Confirmed overnight only</label>
           </div>
         </aside>
         <section className="catalog-results" aria-label="Catalog search and results">
           <form onSubmit={handleSearchSubmit} className="guide-search catalog-search" role="search">
             <label className="sr-only" htmlFor="catalog-query">Search by camp name, city, or operator</label>
-            <input id="catalog-query" key={search} ref={searchInputRef} name="q" type="search" defaultValue={search} placeholder="Camp name, city, or operator" />
+            <input id="catalog-query" key={search} ref={searchInputRef} name="q" type="search" defaultValue={search} placeholder="Name, city, or operator" />
             <button type="submit">Search</button>
           </form>
+          {requestedPriceMax && !supportsBudget && stats !== undefined && <p className="catalog-note" role="status">
+            Your saved limit of {formatCount(requestedPriceMax)} {currency} could not be applied. Currency filtering is unavailable. {" "}
+            <button className="underline" onClick={() => updateQuery({ price_max: null, currency: null, page: null })}>Clear saved limit</button>
+          </p>}
           {activeFilters.length > 0 && <div className="active-filters">
             {activeFilters.map(f => <button key={Object.keys(f.clear)[0]} aria-label={`Remove ${f.label} filter`} onClick={() => updateQuery(f.clear)}>{f.label} <span aria-hidden="true">×</span></button>)}
             <button className="reset" onClick={clearAllFilters}>Clear all</button>

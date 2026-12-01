@@ -108,6 +108,7 @@ function Comparison({ selection }: { selection: string | null }) {
           Show differences only
         </label>
       </header>
+      <p className={styles.scrollHint}>Scroll across to see the other camps.</p>
       <div role="region" aria-label="Camp comparison, scroll horizontally to see more programs" tabIndex={0} className={styles.tableFrame}>
         <table className={styles.table}>
           <caption className="sr-only">Selected camp details, one column per program</caption>

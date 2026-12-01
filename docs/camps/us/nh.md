@@ -1,5 +1,7 @@
-# United States / New Hampshire
+# Programs in New Hampshire
 
-## Venue records
+[All regions in United States](../index.md#united-states)
 
-- [Dartmouth Precollege Summer Scholars](nh/dartmouth-precollege-summer-scholars--us-nh-hanover-dartmouth-college--dartmouth-summer-scholars-hanover-nh.md)
+| Program | City or area |
+| --- | --- |
+| [Dartmouth Precollege Summer Scholars](nh/dartmouth-precollege-summer-scholars--us-nh-hanover-dartmouth-college--dartmouth-summer-scholars-hanover-nh.md) | Hanover |

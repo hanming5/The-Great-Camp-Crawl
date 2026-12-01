@@ -1,5 +1,7 @@
-# Mexico / Baja California Sur
+# Programs in Baja California Sur
 
-## Venue records
+[All regions in Mexico](../index.md#mexico)
 
-- [Rancho Cacachilas Summer Camp](bcs/rancho-cacachilas-summer-camp--mx-bcs-el-chivato-area-rancho-cacachilas-chivato--mx-bcs-el-chivato-rancho-cacachilas-summer-camp-2025.md)
+| Program | City or area |
+| --- | --- |
+| [Summer Camp Aventureros Kids](bcs/rancho-cacachilas-summer-camp--mx-bcs-el-chivato-area-rancho-cacachilas-chivato--mx-bcs-el-chivato-rancho-cacachilas-summer-camp-2025.md) | El Chivato (area) |

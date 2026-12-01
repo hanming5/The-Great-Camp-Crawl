@@ -9,54 +9,54 @@ theme:
   logo: assets/logo.svg
   features:
   - navigation.sections
-  - navigation.expand
   - navigation.indexes
+  - navigation.top
+  - navigation.tracking
   - search.suggest
   - search.highlight
   - content.code.copy
+extra_css:
+- stylesheets/guide.css
+exclude_docs: |
+  **/README.md
+  **/sample-*.md
+hooks:
+- scripts/mkdocs_dossiers.py
 nav:
 - Home: index.md
-- Scope: scope.md
-- Methodology: methodology.md
-- Workflow: workflow.md
-- Discovery Pipeline: discovery-pipeline.md
-- Coverage:
-  - United States: coverage/united-states.md
-  - Canada: coverage/canada.md
-  - Mexico: coverage/mexico.md
-- Venue Records:
+- Browse programs:
   - Overview: camps/index.md
   - United States:
-    - Alaska: camps/us/ak.md
     - Alabama: camps/us/al.md
-    - Arkansas: camps/us/ar.md
+    - Alaska: camps/us/ak.md
     - Arizona: camps/us/az.md
+    - Arkansas: camps/us/ar.md
     - California: camps/us/ca.md
     - Colorado: camps/us/co.md
     - Connecticut: camps/us/ct.md
-    - District of Columbia: camps/us/dc.md
     - Delaware: camps/us/de.md
+    - District of Columbia: camps/us/dc.md
     - Florida: camps/us/fl.md
     - Georgia: camps/us/ga.md
     - Hawaii: camps/us/hi.md
-    - Iowa: camps/us/ia.md
     - Idaho: camps/us/id.md
     - Illinois: camps/us/il.md
     - Indiana: camps/us/in.md
+    - Iowa: camps/us/ia.md
     - Kansas: camps/us/ks.md
     - Kentucky: camps/us/ky.md
     - Louisiana: camps/us/la.md
-    - Massachusetts: camps/us/ma.md
-    - Maryland: camps/us/md.md
     - Maine: camps/us/me.md
+    - Maryland: camps/us/md.md
+    - Massachusetts: camps/us/ma.md
     - Michigan: camps/us/mi.md
     - Minnesota: camps/us/mn.md
     - Missouri: camps/us/mo.md
-    - North Carolina: camps/us/nc.md
+    - Nevada: camps/us/nv.md
     - New Hampshire: camps/us/nh.md
     - New Jersey: camps/us/nj.md
-    - Nevada: camps/us/nv.md
     - New York: camps/us/ny.md
+    - North Carolina: camps/us/nc.md
     - Ohio: camps/us/oh.md
     - Oklahoma: camps/us/ok.md
     - Pennsylvania: camps/us/pa.md
@@ -77,6 +77,15 @@ nav:
     - Guanajuato: camps/mexico/gto.md
     - Jalisco: camps/mexico/jal.md
     - State of Mexico: camps/mexico/mex.md
+- Coverage:
+  - United States: coverage/united-states.md
+  - Canada: coverage/canada.md
+  - Mexico: coverage/mexico.md
+- Research guide:
+  - Scope: scope.md
+  - Methodology: methodology.md
+  - Workflow: workflow.md
+  - Discovery pipeline: discovery-pipeline.md
 - Reference:
   - Grounding Rules: reference/grounding-rules.md
   - Output Schema: reference/output-schema.md
@@ -84,6 +93,8 @@ nav:
 markdown_extensions:
 - admonition
 - attr_list
+- md_in_html
+- pymdownx.magiclink
 - def_list
 - tables
 - toc:

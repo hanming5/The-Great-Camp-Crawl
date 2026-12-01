@@ -3,11 +3,11 @@ record_id: camp-los-huizaches-san-miguel-de-allende-gto
 camp_id: campamento-de-verano-camp-los-huizaches
 venue_id: mx-gto-san-miguel-de-allende-camp-los-huizaches
 name: Campamento de Verano Camp Los Huizaches
-display_name: Campamento de Verano Camp Los Huizaches at Camp Los Huizaches
+display_name: Camp Los Huizaches · Campamento de Verano
 country: MX
 country_name: Mexico
 region: GTO
-region_name: GTO
+region_name: Guanajuato
 city: San Miguel de Allende
 venue_name: Camp Los Huizaches
 program_family:
@@ -28,11 +28,11 @@ activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
   min_days: 7
-  max_days: 7
+  max_days: 28
 pricing:
   currency: MXN
-  amount_min: null
-  amount_max: null
+  amount_min: 27605
+  amount_max: 95288
   boarding_included: null
 ages:
   min: 6
@@ -44,13 +44,13 @@ operator:
   name: Camp Los Huizaches
   type: camp-operator
 website:
-  canonical_url: https://camploshuizaches.mx/verano
+  canonical_url: https://camploshuizaches.mx/verano/
   admissions_url: null
-  session_dates_url: https://camploshuizaches.mx/verano
-  pricing_url: https://camploshuizaches.mx/verano
+  session_dates_url: https://camploshuizaches.mx/verano/
+  pricing_url: https://camploshuizaches.mx/verano/
 contact:
   email: null
-  phone: null
+  phone: +52 55 7947 1617
 location:
   address: null
   postal_code: null
@@ -60,12 +60,12 @@ verification:
   overnight_confirmed: true
   active_past_2_years_confirmed: true
   confidence: high
-  last_verified: '2026-04-13'
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://camploshuizaches.mx/verano
-  recent_activity_source_url: https://camploshuizaches.mx/verano
-  duration_source_url: https://camploshuizaches.mx/verano
-  pricing_source_url: https://camploshuizaches.mx/verano
+  overnight_source_url: https://camploshuizaches.mx/verano/
+  recent_activity_source_url: https://camploshuizaches.mx/verano/
+  duration_source_url: https://camploshuizaches.mx/verano/
+  pricing_source_url: https://camploshuizaches.mx/verano/
 tags:
 - mexico
 - gto
@@ -79,58 +79,12 @@ tags:
 draft_status: draft
 ---
 
-# Campamento de Verano Camp Los Huizaches at Camp Los Huizaches
+# Camp Los Huizaches · Campamento de Verano
 
-## Quick Take
-Strong Mexico overnight venue with explicit daily schedule ending in sleep, cabins, adventures, and 2026 weekly dates.
+Children ages 6–14 stay in cabins in San Miguel de Allende. The day includes sports or riding, a choice of workshops, dinner and an evening game.
 
-## Verified Facts
-- Operator: Camp Los Huizaches
-- Venue: Camp Los Huizaches
-- Location: San Miguel de Allende, GTO
-- Canonical URL: https://camploshuizaches.mx/verano
-- Program family: adventure, sports, leadership, arts
-- Known duration signal: 1 week
-- Recent activity signal: active within the repo's 24-month window heuristic
+## Summer 2027
 
-## Overnight Evidence
-Official daily schedule includes cabin cleanup, dinner, night games, and sleep; adventures include camping and campfire programming.
+Four regular sessions run June 27–July 3, July 4–10, July 11–17 and July 18–24. The operator lists MXN 27,605 for one week, 49,088 for two, 72,188 for three and 95,288 for four. The separately named Camp para Teens has its own dates and fee.
 
-## Recent Activity Evidence
-Official page lists 2026 summer weeks and pricing.
-
-## Program Overview
-Strong Mexico overnight venue with explicit daily schedule ending in sleep, cabins, adventures, and 2026 weekly dates.
-
-## Ages and Grades
-Official materials list most weeks for ages 6-14 and a teens week for ages 12-16.
-
-Derived age range: 6-14.
-
-## Session Length and Structure
-Duration guess: 1 week.
-
-Min days: 7; max days: 7.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-One week MXN 26,290; two weeks MXN 46,750; three weeks MXN 68,750; four weeks MXN 90,750; teens week MXN 29,150.
-
-## Location and Venue Notes
-Venue anchor: Camp Los Huizaches.
-
-City/region anchor: San Miguel de Allende, GTO.
-
-Notes: Spanish-language source retained for later English-only filtering. Spanish-language source retained for later English-only filtering.
-
-## Contact and Enrollment
-Official site: https://camploshuizaches.mx/verano
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Official contact details still need to be captured.
-
-## Sources
-- https://camploshuizaches.mx/verano
+[Dates, prices and daily schedule](https://camploshuizaches.mx/verano/) · [Cabin arrangements](https://camploshuizaches.mx/preguntas-frecuentes/) · [Contact](https://camploshuizaches.mx/contacto/)

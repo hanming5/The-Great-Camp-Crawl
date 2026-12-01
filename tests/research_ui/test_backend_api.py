@@ -1,6 +1,7 @@
 """Router-level integration tests for the research-ui backend."""
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
@@ -109,6 +110,36 @@ def test_budget_filter_respects_currency_and_known_amounts(db):
     db.commit()
     results = camps_router.list_camps(page=1, page_size=25, db=db, price_max=500, price_currency="USD")
     assert {camp.name for camp in results.items} == {"Free", "At limit", "Upper bound"}
+    assert camps_router.camp_stats(db).supports_price_currency is True
+
+
+def test_program_family_facets_count_distinct_visible_records_and_match_saved_spellings(db):
+    def add(name, families, *, status="draft", hidden=False):
+        db.add(models.Camp(record_id=name, name=name, draft_status=status, is_excluded=hidden,
+                           source=models.CampSource.discovery_pipeline, program_family=families,
+                           camp_types=families))
+
+    add("Studio", json.dumps(["Arts", "arts", "College_PreCollege", "college-pre-college", None]))
+    add("Pottery", json.dumps(["arts-camps", "PRE COLLEGE"]))
+    add("Karate", json.dumps(["martial arts"]))
+    add("Older scalar", json.dumps("Pre-college"))
+    add("Malformed", "[broken")
+    add("Hidden", json.dumps(["arts"]), hidden=True)
+    add("Untriaged", json.dumps(["arts"]), status="candidate_pending")
+    db.commit()
+
+    stats = camps_router.camp_stats(db)
+    assert stats.program_family_counts == {"arts": 2, "pre-college": 3, "martial-arts": 1}
+    assert stats.by_program_family["Arts"] == stats.by_program_family["arts"] == 1
+    assert stats.program_family_aliases["college-precollege"] == "pre-college"
+
+    for key, count in stats.program_family_counts.items():
+        assert camps_router.list_camps(page=1, page_size=1, db=db, program_family=key).total == count
+    for key in ["College_PreCollege", "college-pre-college", "pre college", '"Pre-college"']:
+        assert camps_router.list_camps(page=1, page_size=25, db=db, program_family=key).total == 3
+    assert camps_router.list_camps(page=1, page_size=25, db=db, program_family="art").total == 0
+    assert camps_router.list_camps(page=1, page_size=25, db=db, program_family="arts", camp_type="martial arts").total == 0
+    assert camps_router.list_camps(page=1, page_size=25, db=db, camp_type="arts").total == 1
 
 
 def test_register_and_login(db):

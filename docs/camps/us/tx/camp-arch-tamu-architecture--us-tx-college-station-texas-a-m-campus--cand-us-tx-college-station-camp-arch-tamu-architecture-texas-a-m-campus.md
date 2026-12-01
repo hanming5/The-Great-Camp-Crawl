@@ -18,52 +18,52 @@ camp_types:
 - overnight
 priority_flags:
   college_precollege: true
-  one_week_plus: true
+  one_week_plus: false
 languages_found:
 - English
 source_language_primary: English
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: 7
-  max_days: 7
+  min_days: 6
+  max_days: 6
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 1500
+  amount_max: 1500
+  boarding_included: true
 ages:
   min: null
   max: null
 grades:
-  min: null
-  max: null
+  min: 10
+  max: 12
 operator:
   name: Texas A&M University
   type: university
 website:
-  canonical_url: https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-  admissions_url: null
-  session_dates_url: https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-  pricing_url: null
+  canonical_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
+  admissions_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
+  session_dates_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
+  pricing_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
 contact:
-  email: null
+  email: camparch@tamu.edu
   phone: null
 location:
-  address: null
-  postal_code: null
+  address: College of Architecture, 798 Ross Street
+  postal_code: 77843-3137
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
-  overnight_source_url: https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-  recent_activity_source_url: null
-  duration_source_url: https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-  pricing_source_url: null
+  overnight_source_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
+  recent_activity_source_url: https://www.arch.tamu.edu/news/2026/07/17/camp-arch-celebrates-20-years-of-inspiring-future-aggies-in-the-built-world/
+  duration_source_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
+  pricing_source_url: https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/
 tags:
 - us
 - tx
@@ -72,62 +72,24 @@ tags:
 - pre-college
 - residential
 - overnight
+- texas-a-m
 draft_status: draft
 ---
 
-# Camp ARCH (TAMU Architecture) at Texas A&M Campus
+# Camp ARCH
 
-## Quick Take
-Camp ARCH (TAMU Architecture) is a draft venue dossier for a one-week Architecture, Pre-college program in College Station, TX.
+At Texas A&M University in College Station, high school students explore architecture, construction science or landscape architecture and urban planning through studio work and campus activities.
 
-## Verified Facts
-- Operator: Texas A&M University
-- Venue: Texas A&M Campus
-- Location: College Station, TX
-- Canonical URL: https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-- Program family: Architecture, Pre-college
-- Known duration signal: one-week
+## 2027 residential session
 
-## Overnight Evidence
-Includes three meals a day, dormitory accommodations, social activities.
+July 12 to 17, six days. Tuition is $1,500 and covers dorm housing, three meals a day, snacks, class supplies and activities. A limited number of need-based scholarships are available.
 
-## Recent Activity Evidence
-July 7 - July 12, 2025
+## Eligibility and application
 
-## Program Overview
-Camp ARCH (TAMU Architecture) is a draft venue dossier for a one-week Architecture, Pre-college program in College Station, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: one-week.
-
-Min days: 7; max days: 7.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: Texas A&M Campus.
-
-City/region anchor: College Station, TX.
-
-Notes: F o c u s e d n a r h i t , v l z . Focused on architecture, visualization, and construction science.
-
-## Contact and Enrollment
-Official site: https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+Open to students entering grades 10 to 12. Students graduating in spring 2027 are ineligible. The college lists March 8, 2027 as the deadline. The application requires a transcript, a short video essay and a recommendation. Contact camparch@tamu.edu.
 
 ## Sources
-- https://arch.tamu.edu/academics/high-school-outreach/camp-arch
-- https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch
+
+- [Texas A&M dates, tuition and application](https://www.arch.tamu.edu/academics/high-school-outreach/camp-arch/)
+- [Texas A&M program contact](https://youthcamps.tamu.edu/event/camp-arch)
+- [2026 program recap](https://www.arch.tamu.edu/news/2026/07/17/camp-arch-celebrates-20-years-of-inspiring-future-aggies-in-the-built-world/)

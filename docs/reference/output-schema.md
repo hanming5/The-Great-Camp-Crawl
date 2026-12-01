@@ -1,6 +1,6 @@
 # Output Schema
 
-Final venue dossiers should use YAML front matter followed by structured Markdown sections.
+Published program dossiers use YAML front matter followed by structured Markdown sections. Each dossier describes a distinct named program at a specific venue.
 
 ## Required identifiers
 

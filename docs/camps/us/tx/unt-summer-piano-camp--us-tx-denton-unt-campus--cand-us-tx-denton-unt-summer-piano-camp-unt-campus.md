@@ -22,22 +22,22 @@ camp_types:
 - overnight
 priority_flags:
   college_precollege: true
-  one_week_plus: true
+  one_week_plus: false
 languages_found:
 - English
 source_language_primary: English
-activity_status: unknown
+activity_status: active_recent
 activity_evidence_window_months: 24
 duration:
-  min_days: null
-  max_days: null
+  min_days: 5
+  max_days: 5
 pricing:
   currency: USD
-  amount_min: null
-  amount_max: null
-  boarding_included: null
+  amount_min: 835
+  amount_max: 835
+  boarding_included: true
 ages:
-  min: null
+  min: 11
   max: null
 grades:
   min: null
@@ -47,27 +47,27 @@ operator:
   type: university
 website:
   canonical_url: https://music.unt.edu/camps/summer-piano-camp.html
-  admissions_url: null
+  admissions_url: https://app.getacceptd.com/untmusicworkshops
   session_dates_url: https://music.unt.edu/camps/summer-piano-camp.html
-  pricing_url: null
+  pricing_url: https://music.unt.edu/camps/summer-piano-camp.html
 contact:
-  email: null
-  phone: null
+  email: music.camps@unt.edu
+  phone: (940) 369-6541
 location:
-  address: null
-  postal_code: null
+  address: 1155 Union Circle
+  postal_code: 76203-5017
   latitude: null
   longitude: null
 verification:
   overnight_confirmed: true
-  active_past_2_years_confirmed: false
-  confidence: medium
-  last_verified: '2026-04-13'
+  active_past_2_years_confirmed: true
+  confidence: high
+  last_verified: '2026-12-01'
 evidence:
   overnight_source_url: https://music.unt.edu/camps/summer-piano-camp.html
-  recent_activity_source_url: null
-  duration_source_url: null
-  pricing_source_url: null
+  recent_activity_source_url: https://music.unt.edu/camps/summer-piano-camp.html
+  duration_source_url: https://music.unt.edu/camps/summer-piano-camp.html
+  pricing_source_url: https://music.unt.edu/camps/summer-piano-camp.html
 tags:
 - us
 - tx
@@ -81,54 +81,19 @@ tags:
 draft_status: draft
 ---
 
-# UNT Summer Piano Camp at UNT Campus
+# UNT Summer Piano Camp
 
-## Quick Take
-UNT Summer Piano Camp is a draft venue dossier for a Arts, Music, Piano program in Denton, TX.
+Pianists ages 11 and up take private lessons, play four-hand repertoire and perform in solo and ensemble recitals at the University of North Texas in Denton. Middle school, high school and college-age pianists of all levels can attend.
 
-## Verified Facts
-- Operator: University of North Texas
-- Venue: UNT Campus
-- Location: Denton, TX
-- Canonical URL: https://music.unt.edu/camps/summer-piano-camp.html
-- Program family: Arts, Music, Piano, Pre-college, arts, music
+## 2027 residential session
 
-## Overnight Evidence
-housing and meal packages are included for convenience.
+June 2 to 6, five days and four nights. The overnight fee is $835, including registration, tuition, residence-hall housing, meals and parking. UNT also offers a $570 commuter option.
 
-## Recent Activity Evidence
-June 3-7, 2026.
+## Registration
 
-## Program Overview
-UNT Summer Piano Camp is a draft venue dossier for a Arts, Music, Piano program in Denton, TX.
-
-## Ages and Grades
-Ages and grades not yet captured.
-
-## Session Length and Structure
-Duration guess: unknown.
-
-This record is flagged as one-week-plus priority.
-
-## Pricing
-Pricing not yet captured.
-
-## Location and Venue Notes
-Venue anchor: UNT Campus.
-
-City/region anchor: Denton, TX.
-
-## Contact and Enrollment
-Official site: https://music.unt.edu/camps/summer-piano-camp.html
-
-Contact details still need to be captured from the official site.
-
-## Open Questions
-- Exact ages or grade bands still need confirmation.
-- The exact session duration still needs confirmation.
-- Recent activity within the last 24 months still needs confirmation.
-- Official contact details still need to be captured.
-- Official pricing still needs to be captured.
+The deadline is May 1, 2027. Pianists must be at least 11 by the first day. Enrollment is limited to 18. Contact music.camps@unt.edu or (940) 369-6541.
 
 ## Sources
-- https://music.unt.edu/camps/summer-piano-camp.html
+
+- [UNT dates, costs and registration](https://music.unt.edu/camps/summer-piano-camp.html)
+- [College of Music camp calendar](https://music.unt.edu/camps/)

@@ -9,6 +9,8 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - "scripts/build_mkdocs.py"
+      - "scripts/mkdocs_dossiers.py"
+      - "apps/research-ui/frontend/lib/regions.json"
       - ".github/workflows/gh-pages.yml"
   workflow_dispatch:
 

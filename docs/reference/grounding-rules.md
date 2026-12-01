@@ -6,7 +6,7 @@ These rules apply to every discovery, validation, enrichment, and rendering agen
 
 1. Do not mark a program as qualifying unless there is evidence of **overnight** or **residential** participation.
 2. Do not infer overnight status from photos, cabins, dorms, rustic branding, or the word camp alone.
-3. Each final record must map to **one physical venue or session location**.
+3. Each final record identifies a **distinct named program at one physical venue or session location**. List separately named offerings independently, including those that share a campus.
 4. A record must have evidence of activity in the **last 24 months**.
 5. Prefer official sites as the primary source of truth.
 6. Directory sites may be used for discovery, but should not be the only source when official evidence is available.
