@@ -111,10 +111,15 @@ def main(*, indexes_only: bool = False) -> int:
 
         rows = []
         for src in src_files:
+            document = src.read_text(encoding="utf-8-sig")
+            metadata, body = parse_frontmatter_document(document + "\n")
             if not indexes_only:
-                shutil.copy2(src, dest_dir / src.name)
-            # A metadata-only dossier can end at the closing delimiter.
-            metadata, _ = parse_frontmatter_document(src.read_text(encoding="utf-8-sig") + "\n")
+                dest = dest_dir / src.name
+                shutil.copy2(src, dest)
+                # MkDocs requires a newline after the closing YAML delimiter.
+                if metadata and not body.strip() and not document.endswith("\n"):
+                    with dest.open("ab") as fh:
+                        fh.write(b"\n")
             name = metadata.get("name") or titleize_slug(src.stem.split("--")[0])
             city = metadata.get("city") or "Unconfirmed"
             pending = metadata.get("draft_status") in {"candidate", "candidate_pending"}
