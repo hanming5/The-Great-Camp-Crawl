@@ -94,36 +94,63 @@ def infer_camp_types(text: str) -> list[str]:
     return camp_types or ["unknown"]
 
 
+_WORD_WEEK_COUNTS = {
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+}
+_MAX_SESSION_WEEKS = 12
+_WEEK_COUNT = rf"\b(?:\d{{1,2}}|{'|'.join(_WORD_WEEK_COUNTS)})\b"
+# One week count, an explicit span ("1-5 week", "two to three-week") or a list
+# that ends in a conjunction ("1, 2 & 3 week", "two or three weeks"), followed
+# by "week"/"weeks" as a whole word so "weekend" and "weekly" never count.
+_WEEK_SPAN_RE = re.compile(
+    rf"(?:{_WEEK_COUNT}(?:\s*[-\u2013\u2014]\s*|[\s-]+to[\s-]+)"
+    rf"|(?:{_WEEK_COUNT}\s*,\s*)*{_WEEK_COUNT}\s*,?\s*(?:&|and|or)\s+)?"
+    rf"{_WEEK_COUNT}[ -]?weeks?\b"
+)
+_WEEK_COUNT_RE = re.compile(_WEEK_COUNT)
+_BARE_WEEK_RE = re.compile(r"\bweeks?\b|\bweek-?long\b")
+
+
+def _week_count(token: str) -> int:
+    return _WORD_WEEK_COUNTS.get(token) or int(token)
+
+
 def infer_duration(text: str) -> dict[str, Any]:
     haystack = text.lower()
     if "one-week-plus" in haystack or "one week or longer" in haystack:
         return {"label": "one-week-plus", "min_days": 7, "max_days": None}
     if "multi-week" in haystack:
         return {"label": "multi-week", "min_days": 7, "max_days": None}
-    week_match = re.search(r"(\d+)[ -]?week", haystack)
-    if week_match:
-        weeks = int(week_match.group(1))
-        return {
-            "label": f"{weeks}-week",
-            "min_days": weeks * 7,
-            "max_days": weeks * 7,
-        }
-    word_weeks = {
-        "one": 1,
-        "two": 2,
-        "three": 3,
-        "four": 4,
-        "five": 5,
-        "six": 6,
-    }
-    for label, weeks in word_weeks.items():
-        if re.search(rf"\b{label}[ -]?week\b", haystack):
-            return {
-                "label": f"{label}-week",
-                "min_days": weeks * 7,
-                "max_days": weeks * 7,
-            }
-    if "week" in haystack:
+
+    # Session lengths are often listed together ("one-week, two-week, and
+    # three-week sessions", "1-5 week sessions"), so keep the whole span
+    # instead of whichever count happens to appear first.
+    tokens = [
+        token
+        for span in _WEEK_SPAN_RE.finditer(haystack)
+        for token in _WEEK_COUNT_RE.findall(span.group(0))
+        if 1 <= _week_count(token) <= _MAX_SESSION_WEEKS
+    ]
+    if tokens:
+        weeks = sorted({_week_count(token) for token in tokens})
+        if len(weeks) == 1:
+            label = f"{tokens[0]}-week"
+        else:
+            label = f"{weeks[0]}-to-{weeks[-1]}-week"
+        return {"label": label, "min_days": weeks[0] * 7, "max_days": weeks[-1] * 7}
+
+    if _BARE_WEEK_RE.search(haystack):
         return {"label": "week-based", "min_days": 7, "max_days": None}
     return {"label": "unknown", "min_days": None, "max_days": None}
 

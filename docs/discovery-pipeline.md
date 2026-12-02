@@ -112,3 +112,5 @@ The seeded `reports/discovery/us_candidates_2026-04-13.jsonl` report is now supp
 - Content extraction is heuristic. It is built for auditability and repeatability, not perfect page rendering.
 - Multi-venue split generation operationalizes the problem, but venue-specific filling still needs later validation work.
 - Normalization is intentionally conservative; ambiguity is preserved instead of guessed away.
+  - Program-family keywords only match at the start of a word, so "starts", "system" or "transportation" do not add `arts`, `stem` or `sports`.
+  - Duration guesses keep the full span of listed session lengths ("1, 2 & 3 week sessions" becomes `1-to-3-week`, 7 to 21 days). "Weekend" and "weekly" are not week-long evidence, and a bare "week" without a count stays `week-based`.
