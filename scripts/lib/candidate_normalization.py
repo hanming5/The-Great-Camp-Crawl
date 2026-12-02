@@ -42,7 +42,9 @@ def infer_program_family(text: str) -> list[str]:
     families: list[str] = []
     haystack = text.lower()
     for needle, family in PROGRAM_FAMILY_RULES:
-        if needle in haystack and family not in families:
+        # Anchor each needle at a word start so "sports"/"sciences" still match
+        # but "starts", "system", "transportation" and "attendance" do not.
+        if re.search(rf"\b{re.escape(needle)}", haystack) and family not in families:
             families.append(family)
     return families or ["unspecified"]
 

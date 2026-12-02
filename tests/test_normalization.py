@@ -47,6 +47,19 @@ def test_program_family_inference_is_conservative() -> None:
     assert "stem" in families
 
 
+def test_program_family_inference_ignores_needles_inside_other_words() -> None:
+    families = infer_program_family(
+        "Overnight camp starts June 8 with transportation to explore local ecosystems, "
+        "parts of the trail system, and perfect attendance awards."
+    )
+    assert families == ["unspecified"]
+
+
+def test_program_family_inference_still_matches_word_forms() -> None:
+    families = infer_program_family("Sports, sciences and martial arts for young dancers in a church retreat")
+    assert families == ["stem", "arts", "sports", "faith-based"]
+
+
 def test_normalize_candidate_record_supports_existing_discovery_style() -> None:
     normalized = normalize_candidate_record(
         {
