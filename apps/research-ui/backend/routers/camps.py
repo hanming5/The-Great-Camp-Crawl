@@ -294,6 +294,9 @@ def enrich_camp(
         raise HTTPException(status_code=404, detail="Camp not found")
 
     update_data = payload.model_dump(exclude_unset=True)
+    # Anyone signed in can apply research; only parents set review status.
+    if current_user.role != "parent" and update_data.keys() & {"confidence", "draft_status"}:
+        raise HTTPException(status_code=403, detail="Only parents can change confidence or record status")
     for field, value in update_data.items():
         setattr(camp, field, value)
 

@@ -469,3 +469,31 @@ def test_camp_moderation_hides_excluded_records_from_public_reads(db):
     )
     assert restored.is_excluded is False
     assert camps_router.list_camps(page=1, page_size=25, db=db).total == 1
+
+
+def test_only_parent_can_change_camp_confidence_or_record_status(db):
+    parent = token_user(db, register_user(db, "enrich_parent"))
+    child = token_user(db, register_user(db, "enrich_child", role=models.UserRole.child))
+    db.add(models.Camp(record_id="enrich-test", name="Lake Camp", draft_status="candidate",
+                       confidence="low", source=models.CampSource.discovery_pipeline))
+    db.commit()
+
+    for field, value in [("draft_status", "archived"), ("confidence", "high")]:
+        with pytest.raises(HTTPException) as exc:
+            camps_router.enrich_camp(
+                "enrich-test", schemas.CampEnrichmentUpdate(**{field: value, "city": "Austin"}), db, child
+            )
+        assert exc.value.status_code == 403
+    db.expire_all()
+    unchanged = camps_router.get_camp("enrich-test", db, None)
+    assert (unchanged.draft_status, unchanged.confidence, unchanged.city) == ("candidate", "low", None)
+
+    researched = camps_router.enrich_camp(
+        "enrich-test", schemas.CampEnrichmentUpdate(city="Austin", overnight_confirmed=True), db, child
+    )
+    assert researched.city == "Austin" and researched.overnight_confirmed is True
+
+    reviewed = camps_router.enrich_camp(
+        "enrich-test", schemas.CampEnrichmentUpdate(draft_status="draft", confidence="high"), db, parent
+    )
+    assert (reviewed.draft_status, reviewed.confidence) == ("draft", "high")
